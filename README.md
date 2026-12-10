@@ -3,6 +3,11 @@
 A browser-based prototype for a grand-strategy game spanning pre-colonial
 history, World War I, World War II, and the modern world.
 
+## Unity project
+
+An optional full-screen Unity prototype is in `unity-project/`. See
+[`unity-project/README.md`](unity-project/README.md) for setup instructions.
+
 ## Run
 
 Open `index.html` in a modern web browser. No install or build step is needed.
