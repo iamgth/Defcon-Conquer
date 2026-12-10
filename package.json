@@ -1,0 +1,59 @@
+{
+  "name": "conquer-desktop",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Conquer grand strategy game for Windows",
+  "author": "Conquer contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iamgth/Defcon-Conquer.git"
+  },
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:windows": "electron-builder --win nsis --publish never",
+    "pack:windows": "electron-builder --win dir --publish never"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "glob": "15.0.3",
+    "minimatch": "11.0.12",
+    "tar": "8.1.7"
+  },
+  "build": {
+    "appId": "com.iamgth.conquer",
+    "productName": "Conquer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "assets/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Conquer-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
