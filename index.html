@@ -388,6 +388,88 @@
       .clock-display { width: 100%; }
       .campaign-controls .back-button { margin-left: auto; }
     }
+
+    .campaign-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #101821;
+    }
+
+    .campaign-screen[hidden] { display: none; }
+    .campaign-heading { flex: 0 0 auto; align-items: center; margin: 0; padding: 7px 14px; border-bottom: 1px solid #293943; background: #121d26; }
+    .campaign-heading .eyebrow { margin: 0 0 3px; font-size: 8px; }
+    .campaign-heading h1 { font-size: 21px; }
+    .campaign-heading .intro { display: none; }
+    .campaign-controls { flex: 0 0 auto; gap: 8px; margin: 0; padding: 7px 12px; border: 0; border-bottom: 1px solid #293943; border-radius: 0; background: #18242e; }
+    .clock-display { min-width: 175px; }
+    .clock-date { font-size: 16px; }
+    .time-button, .speed-button, .campaign-controls .back-button { padding: 7px 10px; font-size: 11px; }
+    .campaign-layout { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(275px, 320px); gap: 0; overflow: hidden; }
+    .map-panel { display: flex; min-height: 0; flex-direction: column; padding: 9px; overflow: hidden; border-radius: 0; }
+    .map-header { flex: 0 0 auto; justify-content: flex-start; margin-bottom: 6px; }
+    .map-tools { flex: 0 0 auto; margin-bottom: 6px; }
+    .world-map-scroll { flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; }
+    .world-map-scroll.is-panning { cursor: grabbing; }
+    .world-map { width: 100%; min-width: 0; height: 100%; touch-action: none; user-select: none; }
+    .intel-panel { min-height: 0; overflow-y: auto; padding: 14px; border-top: 0; border-right: 0; border-bottom: 0; border-radius: 0; }
+    .intel-kicker { margin-top: 10px; }
+    .intel-title { font-size: 23px; }
+    .intel-description { min-height: 0; margin-bottom: 10px; }
+    .economy-panel { margin-top: 15px; padding-top: 12px; border-top: 1px solid #35444d; }
+    .economy-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .economy-heading h3 { margin: 0; color: #e9e3d7; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 400; }
+    .economy-caption { color: #87959b; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+    .economy-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .economy-stat { min-width: 0; padding: 7px 8px; border: 1px solid #2d3d46; background: #111c25; }
+    .economy-stat span { display: block; color: #8e9ba0; font-size: 9px; }
+    .economy-stat strong { display: block; margin-top: 3px; overflow: hidden; color: #e6dfd1; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .economy-policy { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; color: #a7b1b2; font-size: 10px; }
+    .economy-policy select { padding: 5px 7px; border: 1px solid #40505a; border-radius: 2px; background: #121e27; color: #e8e4d9; }
+    .building-buttons { display: grid; gap: 5px; }
+    .building-button { width: 100%; padding: 7px 8px; text-align: left; border: 1px solid #394a53; border-radius: 2px; background: #1a2832; color: #d7d4ca; font-size: 10px; cursor: pointer; }
+    .building-button:hover:not(:disabled) { border-color: var(--gold); }
+    .building-button:disabled { opacity: .48; cursor: not-allowed; }
+    .queue-heading { margin: 11px 0 5px; color: #aeb8b7; font-size: 10px; font-weight: 650; }
+    .economy-queue { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .economy-queue li { display: flex; justify-content: space-between; gap: 6px; padding: 6px 7px; background: #111c25; color: #c3cbc8; font-size: 9px; }
+    .economy-empty { color: #7e8d93; font-size: 9px; }
+    .economy-note { margin: 8px 0 0; color: #74838a; font-size: 9px; line-height: 1.4; }
+    .event-panel { flex: 0 0 82px; min-height: 0; margin: 0; padding: 7px 12px; overflow: auto; border-radius: 0; border-right: 0; border-bottom: 0; border-left: 0; }
+    .event-panel .section-heading { margin: 0; }
+    .event-panel h2 { font-size: 15px; }
+    .event-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 5px 0 0; }
+    .event-list li { padding: 5px 7px; font-size: 9px; }
+    .campaign-footnote { display: none; }
+
+    @media (max-width: 760px) {
+      .campaign-heading { flex-direction: row; }
+      .campaign-layout { grid-template-columns: minmax(0, 1fr) 260px; }
+      .intel-panel { padding: 10px; }
+      .event-panel { flex-basis: 74px; }
+      .event-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .campaign-heading { padding: 6px 9px; }
+      .campaign-heading h1 { font-size: 18px; }
+      .campaign-controls { gap: 5px; padding: 6px; }
+      .clock-display { min-width: 0; flex: 1 1 100%; }
+      .campaign-controls .back-button { margin-left: auto; }
+      .campaign-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(220px, 1fr) minmax(190px, 34vh); overflow-y: auto; }
+      .map-panel { min-height: 260px; }
+      .intel-panel { border-top: 1px solid #35444d; border-left: 0; }
+      .economy-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .event-panel { flex-basis: 70px; }
+      .event-list { grid-template-columns: 1fr; }
+      .event-list li:nth-child(n + 4) { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -448,7 +530,7 @@
       <div>
         <p class="eyebrow" id="campaign-era-label"></p>
         <h1 id="campaign-heading"></h1>
-        <p class="intro">Your campaign is underway. Review the regional theaters and watch history advance one day at a time.</p>
+        <p class="intro">Review the world map, manage your economy, and guide your nation through time.</p>
       </div>
       <button class="back-button" id="leave-campaign" type="button">Back to setup</button>
     </div>
@@ -510,7 +592,7 @@
           <summary id="roster-summary">Campaign nation roster</summary>
           <div class="world-board" id="world-board" aria-label="Nation roster"></div>
         </details>
-        <p class="map-note">Borders show present-day countries, even in historical campaigns. Map data: Made with Natural Earth (public domain).</p>
+        <p class="map-note">Drag to pan · Scroll or use the controls to zoom. Borders show present-day countries in every era. Natural Earth map data is public domain.</p>
       </section>
 
       <aside class="panel intel-panel" aria-live="polite">
@@ -521,6 +603,37 @@
         <div class="intel-fact"><span>Campaign nation</span><strong id="player-nation"></strong></div>
         <div class="intel-fact"><span>Era</span><strong id="intel-era"></strong></div>
         <div class="intel-fact"><span>Campaign date</span><strong id="intel-date"></strong></div>
+        <section class="economy-panel" aria-labelledby="economy-heading">
+          <div class="economy-heading">
+            <h3 id="economy-heading">National economy</h3>
+            <span class="economy-caption">Prototype model</span>
+          </div>
+          <div class="economy-stats" aria-live="polite">
+            <div class="economy-stat"><span>Treasury</span><strong id="econ-treasury"></strong></div>
+            <div class="economy-stat"><span>Daily balance</span><strong id="econ-balance"></strong></div>
+            <div class="economy-stat"><span>Population index</span><strong id="econ-population"></strong></div>
+            <div class="economy-stat"><span>Civilian industry</span><strong id="econ-civilian"></strong></div>
+            <div class="economy-stat"><span>Military industry</span><strong id="econ-military"></strong></div>
+            <div class="economy-stat"><span>Stability</span><strong id="econ-stability"></strong></div>
+          </div>
+          <label class="economy-policy" for="tax-rate">
+            <span>Tax policy</span>
+            <select id="tax-rate">
+              <option value="0.08">Low · 8%</option>
+              <option value="0.12" selected>Balanced · 12%</option>
+              <option value="0.16">High · 16%</option>
+              <option value="0.2">Emergency · 20%</option>
+            </select>
+          </label>
+          <div class="building-buttons" aria-label="Construction projects">
+            <button class="building-button" type="button" data-building="civilian">Build civilian factory · 900</button>
+            <button class="building-button" type="button" data-building="military">Build military factory · 1,200</button>
+            <button class="building-button" type="button" data-building="infrastructure">Build infrastructure · 650</button>
+          </div>
+          <h4 class="queue-heading">Construction queue</h4>
+          <ol class="economy-queue" id="economy-queue" aria-live="polite"></ol>
+          <p class="economy-note">Values are abstract gameplay estimates, not historical statistics. Construction advances one day at a time.</p>
+        </section>
       </aside>
     </div>
 
@@ -594,9 +707,17 @@
     let campaignTimer = null;
     let inspectedRegion = null;
     let inspectedNationPlayable = true;
+    let economyState = null;
     let mapZoom = 1;
     let mapCenter = { x: 550, y: 260 };
+    let mapDrag = null;
+    let suppressMapClick = false;
     const regionOrder = ["Americas", "Europe", "Africa", "Middle East", "Asia", "Oceania"];
+    const buildingTypes = {
+      civilian: { label: "Civilian factory", cost: 900, days: 75, level: "civilianIndustry" },
+      military: { label: "Military factory", cost: 1200, days: 90, level: "militaryIndustry" },
+      infrastructure: { label: "Infrastructure", cost: 650, days: 55, level: "infrastructure" }
+    };
     const mapAliases = {
       "unitedstatesofamerica": ["United States"],
       "unitedrepublicoftanzania": ["Tanzania"],
@@ -771,6 +892,100 @@
       document.getElementById("intel-era").textContent = campaignEra.name;
     }
 
+    function createCampaignEconomy(nation) {
+      let seed = 2166136261;
+      for (const character of nation) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619) >>> 0;
+      return {
+        treasury: 2800 + seed % 2200,
+        populationIndex: 25 + (seed >>> 3) % 76,
+        taxRate: 0.12,
+        civilianIndustry: 2 + (seed >>> 9) % 7,
+        militaryIndustry: 1 + (seed >>> 15) % 5,
+        infrastructure: 1 + (seed >>> 20) % 5,
+        stability: 55 + (seed >>> 24) % 36,
+        queue: []
+      };
+    }
+
+    function calculateDailyBalance() {
+      const taxIncome = Math.round(economyState.populationIndex * economyState.taxRate * 3);
+      const industryIncome = economyState.civilianIndustry * 5 + economyState.infrastructure * 2;
+      const upkeep = Math.round(economyState.militaryIndustry * 3 + economyState.infrastructure * 0.75);
+      return { net: taxIncome + industryIncome - upkeep };
+    }
+
+    function formatCredits(amount) {
+      return `${amount < 0 ? "−" : ""}${Math.abs(amount).toLocaleString("en-US")} cr`;
+    }
+
+    function renderCampaignEconomy() {
+      if (!economyState) return;
+      const balance = calculateDailyBalance().net;
+      document.getElementById("econ-treasury").textContent = formatCredits(economyState.treasury);
+      document.getElementById("econ-balance").textContent = `${balance >= 0 ? "+" : "−"}${formatCredits(Math.abs(balance))}/day`;
+      document.getElementById("econ-population").textContent = economyState.populationIndex.toLocaleString("en-US");
+      document.getElementById("econ-civilian").textContent = economyState.civilianIndustry;
+      document.getElementById("econ-military").textContent = economyState.militaryIndustry;
+      document.getElementById("econ-stability").textContent = `${economyState.stability}%`;
+      document.getElementById("tax-rate").value = String(economyState.taxRate);
+
+      document.querySelectorAll(".building-button").forEach((button) => {
+        const building = buildingTypes[button.dataset.building];
+        button.disabled = economyState.queue.length >= 5 || economyState.treasury < building.cost;
+      });
+
+      const queue = document.getElementById("economy-queue");
+      queue.replaceChildren();
+      if (!economyState.queue.length) {
+        const empty = document.createElement("li");
+        empty.className = "economy-empty";
+        empty.textContent = "No active projects";
+        queue.append(empty);
+        return;
+      }
+      economyState.queue.forEach((project, index) => {
+        const item = document.createElement("li");
+        const label = document.createElement("span");
+        const remaining = document.createElement("span");
+        label.textContent = `${index === 0 ? "Building: " : "Queued: "}${buildingTypes[project.type].label}`;
+        remaining.textContent = `${project.daysRemaining} days`;
+        item.append(label, remaining);
+        queue.append(item);
+      });
+    }
+
+    function queueBuilding(type) {
+      const building = buildingTypes[type];
+      if (!economyState || !building) return;
+      if (economyState.queue.length >= 5) {
+        showToast("Construction queue is full. Complete a project before adding another.");
+        return;
+      }
+      if (economyState.treasury < building.cost) {
+        showToast(`Not enough funds for a ${building.label.toLowerCase()}.`);
+        return;
+      }
+      economyState.treasury -= building.cost;
+      economyState.queue.push({ type, daysRemaining: building.days });
+      appendCampaignEvent(`${building.label} project funded.`);
+      renderCampaignEconomy();
+    }
+
+    function advanceCampaignEconomyDay() {
+      economyState.treasury += calculateDailyBalance().net;
+      const project = economyState.queue[0];
+      if (project) {
+        project.daysRemaining -= 1;
+        if (project.daysRemaining <= 0) {
+          const building = buildingTypes[project.type];
+          economyState[building.level] += 1;
+          economyState.queue.shift();
+          appendCampaignEvent(`${building.label} completed.`);
+        }
+      }
+      renderCampaignEconomy();
+    }
+
     function updateMapZoom() {
       const width = 1100 / mapZoom;
       const height = 520 / mapZoom;
@@ -789,12 +1004,14 @@
       renderCampaignClock();
       renderCampaignMap();
       renderCampaignIntel();
+      renderCampaignEconomy();
     }
 
     function advanceCampaignDay(manual) {
       const previousMonth = campaignDate.getUTCMonth();
       const previousYear = campaignDate.getUTCFullYear();
       campaignDate = new Date(Date.UTC(previousYear, previousMonth, campaignDate.getUTCDate() + 1));
+      advanceCampaignEconomyDay();
       renderCampaignClock();
 
       if (campaignDate.getUTCFullYear() !== previousYear) {
@@ -885,7 +1102,9 @@
         const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
         title.textContent = country.name;
         path.append(title);
-        path.addEventListener("click", () => inspectMapCountry(country));
+        path.addEventListener("click", () => {
+          if (!suppressMapClick) inspectMapCountry(country);
+        });
         path.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
@@ -944,6 +1163,7 @@
       }
       campaignEra = eraById[activeEra];
       campaignNation = activeNation;
+      economyState = createCampaignEconomy(campaignNation);
       inspectedNation = activeNation;
       inspectedRegion = nationsByEra[activeEra].find(([name]) => name === activeNation)[1];
       inspectedNationPlayable = true;
@@ -985,6 +1205,25 @@
       restartCampaignTimer();
     });
     document.getElementById("advance-day").addEventListener("click", () => advanceCampaignDay(true));
+    document.getElementById("tax-rate").addEventListener("change", (event) => {
+      if (!economyState) return;
+      const newTaxRate = Number(event.currentTarget.value);
+      if (![0.08, 0.12, 0.16, 0.2].includes(newTaxRate)) {
+        event.currentTarget.value = String(economyState.taxRate);
+        return;
+      }
+      economyState.taxRate = newTaxRate;
+      if (economyState.taxRate >= 0.2) {
+        economyState.stability = Math.max(0, economyState.stability - 3);
+      } else if (economyState.taxRate <= 0.08) {
+        economyState.stability = Math.min(100, economyState.stability + 2);
+      }
+      appendCampaignEvent(`Tax policy changed to ${Math.round(economyState.taxRate * 100)}%.`);
+      renderCampaignEconomy();
+    });
+    document.querySelectorAll(".building-button").forEach((button) => {
+      button.addEventListener("click", () => queueBuilding(button.dataset.building));
+    });
     document.querySelectorAll(".speed-button").forEach((button) => {
       button.addEventListener("click", () => {
         campaignSpeed = Number(button.dataset.speed);
@@ -1002,8 +1241,65 @@
     });
     document.getElementById("map-zoom-reset").addEventListener("click", () => {
       mapZoom = 1;
+      mapCenter = { x: 550, y: 260 };
       updateMapZoom();
     });
+    const worldMap = document.getElementById("world-map");
+    const mapViewport = document.querySelector(".world-map-scroll");
+    worldMap.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      mapDrag = {
+        startX: event.clientX,
+        startY: event.clientY,
+        centerX: mapCenter.x,
+        centerY: mapCenter.y,
+        moved: false
+      };
+    });
+    window.addEventListener("pointermove", (event) => {
+      if (!mapDrag) return;
+      const deltaX = event.clientX - mapDrag.startX;
+      const deltaY = event.clientY - mapDrag.startY;
+      if (!mapDrag.moved && Math.hypot(deltaX, deltaY) > 4) {
+        mapDrag.moved = true;
+        mapViewport.classList.add("is-panning");
+      }
+      if (!mapDrag.moved) return;
+      const bounds = worldMap.getBoundingClientRect();
+      mapCenter = {
+        x: mapDrag.centerX - deltaX * (1100 / mapZoom / bounds.width),
+        y: mapDrag.centerY - deltaY * (520 / mapZoom / bounds.height)
+      };
+      updateMapZoom();
+    });
+    window.addEventListener("pointerup", () => {
+      if (!mapDrag) return;
+      if (mapDrag.moved) {
+        suppressMapClick = true;
+        setTimeout(() => { suppressMapClick = false; }, 0);
+      }
+      mapDrag = null;
+      mapViewport.classList.remove("is-panning");
+    });
+    worldMap.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const nextZoom = Math.max(1, Math.min(4, mapZoom * (event.deltaY < 0 ? 1.2 : 1 / 1.2)));
+      const bounds = worldMap.getBoundingClientRect();
+      const fractionX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const fractionY = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      const oldWidth = 1100 / mapZoom;
+      const oldHeight = 520 / mapZoom;
+      const focusX = mapCenter.x - oldWidth / 2 + fractionX * oldWidth;
+      const focusY = mapCenter.y - oldHeight / 2 + fractionY * oldHeight;
+      const newWidth = 1100 / nextZoom;
+      const newHeight = 520 / nextZoom;
+      mapZoom = nextZoom;
+      mapCenter = {
+        x: focusX - fractionX * newWidth + newWidth / 2,
+        y: focusY - fractionY * newHeight + newHeight / 2
+      };
+      updateMapZoom();
+    }, { passive: false });
 
     render();
   </script>
