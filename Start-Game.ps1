@@ -1,79 +1,61 @@
 $ErrorActionPreference = "Stop"
 
-$repositoryZipUrl = "https://codeload.github.com/iamgth/Defcon-Conquer/zip/refs/heads/main"
-$installRoot = Join-Path $env:LOCALAPPDATA "Conquer"
-$zipPath = Join-Path $installRoot "latest.zip"
-$stagingPath = Join-Path $installRoot "staging"
-$nextPath = Join-Path $installRoot "game-next"
-$gamePath = Join-Path $installRoot "game"
-$backupPath = Join-Path $installRoot "game-previous"
-$indexPath = Join-Path $gamePath "index.html"
+$releaseApiUrl = "https://api.github.com/repos/iamgth/Defcon-Conquer/releases/latest"
+$appPath = Join-Path $env:LOCALAPPDATA "Programs\Conquer\Conquer.exe"
+$versionPath = Join-Path $env:LOCALAPPDATA "Conquer\installed-version.txt"
+$installerPath = $null
 
 try {
-  New-Item -ItemType Directory -Path $installRoot -Force | Out-Null
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-
-  Write-Host "Downloading the latest Conquer game files from GitHub..."
-  Invoke-WebRequest -Uri $repositoryZipUrl -OutFile $zipPath -UseBasicParsing
-
-  if (Test-Path -LiteralPath $stagingPath) {
-    Remove-Item -LiteralPath $stagingPath -Recurse -Force
+  $headers = @{
+    Accept = "application/vnd.github+json"
+    "User-Agent" = "Conquer-Windows-Launcher"
   }
-  New-Item -ItemType Directory -Path $stagingPath -Force | Out-Null
-  Expand-Archive -LiteralPath $zipPath -DestinationPath $stagingPath -Force
-
-  $sourceDirectory = Get-ChildItem -LiteralPath $stagingPath -Directory | Select-Object -First 1
-  if (-not $sourceDirectory -or -not (Test-Path -LiteralPath (Join-Path $sourceDirectory.FullName "index.html"))) {
-    throw "The downloaded archive did not contain the game entry point."
+  $release = Invoke-RestMethod -Uri $releaseApiUrl -Headers $headers
+  $latestVersion = $release.tag_name.TrimStart("v")
+  $installer = $release.assets | Where-Object { $_.name -match "^Conquer-Setup-.+\.exe$" } | Select-Object -First 1
+  if (-not $installer) {
+    throw "The latest GitHub release does not contain a Windows installer."
   }
 
-  if (Test-Path -LiteralPath $nextPath) {
-    Remove-Item -LiteralPath $nextPath -Recurse -Force
+  $installedVersion = ""
+  if ((Test-Path -LiteralPath $appPath) -and (Test-Path -LiteralPath $versionPath)) {
+    $installedVersion = (Get-Content -LiteralPath $versionPath -Raw).Trim()
   }
-  New-Item -ItemType Directory -Path $nextPath -Force | Out-Null
-  Get-ChildItem -LiteralPath $sourceDirectory.FullName | Copy-Item -Destination $nextPath -Recurse -Force | Out-Null
 
-  if (Test-Path -LiteralPath $backupPath) {
-    Remove-Item -LiteralPath $backupPath -Recurse -Force
-  }
-  if (Test-Path -LiteralPath $gamePath) {
-    Move-Item -LiteralPath $gamePath -Destination $backupPath
-  }
-  try {
-    Move-Item -LiteralPath $nextPath -Destination $gamePath
-  } catch {
-    if ((Test-Path -LiteralPath $backupPath) -and -not (Test-Path -LiteralPath $gamePath)) {
-      Move-Item -LiteralPath $backupPath -Destination $gamePath
+  if (-not (Test-Path -LiteralPath $appPath) -or $installedVersion -ne $latestVersion) {
+    $installerPath = Join-Path $env:TEMP $installer.name
+    Write-Host "Downloading Conquer $latestVersion..."
+    Invoke-WebRequest -Uri $installer.browser_download_url -OutFile $installerPath -UseBasicParsing
+
+    $installerProcess = Start-Process -FilePath $installerPath -ArgumentList "/S" -PassThru -Wait
+    if ($installerProcess.ExitCode -ne 0) {
+      throw "The Conquer installer exited with code $($installerProcess.ExitCode)."
     }
-    throw
-  }
-  if (Test-Path -LiteralPath $backupPath) {
-    Remove-Item -LiteralPath $backupPath -Recurse -Force
   }
 
-  Write-Host "Game files are up to date."
+  if (-not (Test-Path -LiteralPath $appPath)) {
+    throw "The installer finished, but Conquer.exe was not found at the expected location."
+  }
+  New-Item -ItemType Directory -Path (Split-Path -Parent $versionPath) -Force | Out-Null
+  Set-Content -LiteralPath $versionPath -Value $latestVersion -Encoding ASCII
 } catch {
-  if (-not (Test-Path -LiteralPath $indexPath)) {
+  if (Test-Path -LiteralPath $appPath) {
+    Write-Warning "Could not check or install the latest version: $($_.Exception.Message)"
+    Write-Warning "Starting the installed version instead."
+  } else {
     Write-Host "Could not download or install Conquer: $($_.Exception.Message)" -ForegroundColor Red
     exit 1
   }
-  Write-Warning "Update failed: $($_.Exception.Message)"
-  Write-Warning "Starting the last downloaded version instead."
 } finally {
-  if (Test-Path -LiteralPath $zipPath) {
-    Remove-Item -LiteralPath $zipPath -Force -ErrorAction SilentlyContinue
-  }
-  if (Test-Path -LiteralPath $stagingPath) {
-    Remove-Item -LiteralPath $stagingPath -Recurse -Force -ErrorAction SilentlyContinue
-  }
-  if (Test-Path -LiteralPath $nextPath) {
-    Remove-Item -LiteralPath $nextPath -Recurse -Force -ErrorAction SilentlyContinue
+  if ($installerPath -and (Test-Path -LiteralPath $installerPath)) {
+    Remove-Item -LiteralPath $installerPath -Force -ErrorAction SilentlyContinue
   }
 }
 
 try {
-  Start-Process -FilePath $indexPath
+  Start-Process -FilePath $appPath
 } catch {
-  Write-Host "Conquer files are installed, but the browser could not be opened: $($_.Exception.Message)" -ForegroundColor Red
+  Write-Host "Conquer is installed, but Windows could not open it: $($_.Exception.Message)" -ForegroundColor Red
   exit 1
 }

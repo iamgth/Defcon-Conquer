@@ -1,7 +1,8 @@
 # Conquer
 
-A browser-based prototype for a grand-strategy game spanning pre-colonial
-history, World War I, World War II, and the modern world.
+A Windows grand-strategy game spanning pre-colonial history, World War I,
+World War II, and the modern world. The game opens in its own desktop app
+window; it does not need a browser.
 
 ## Unity project
 
@@ -10,17 +11,20 @@ An optional full-screen Unity prototype is in `unity-project/`. See
 
 ## Run
 
-### Windows launcher
+### Windows app
 
-Download `Start-Game.bat` from the repository and double-click it. The launcher
-fetches its PowerShell helper and the latest game files from the `main` branch,
-installs them under `%LOCALAPPDATA%\Conquer\game`, and opens the game in your
-default browser. An internet connection is needed to download updates. If an
-update fails, it will start the last downloaded version when available.
+Download and run the latest `Conquer-Setup` installer from
+[GitHub Releases](https://github.com/iamgth/Defcon-Conquer/releases). The game
+opens in its own Windows app window and runs offline after installation.
 
-### Run from the source
+To check for updates automatically, download `Start-Game.bat` from the
+repository and double-click it. It installs the latest release, then starts
+Conquer; if an update cannot be reached, it starts the installed version.
 
-Open `index.html` in a modern web browser. No install or build step is needed.
+### Build from source
+
+Install Node.js 22 or newer, then run `npm ci`, `npm start` to launch the app,
+or `npm run build:windows` to create a Windows installer in `dist/`.
 
 Choose an era, search/filter its nation roster, and select a starting nation.
 The modern roster includes all 195 UN member and observer states; earlier eras
