@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <title>Conquer — Choose a campaign</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      background: #101821;
+      color: #e8e4d9;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #91a0a9;
+      --line: #2b3943;
+      --panel: #17232d;
+      --gold: #d4ad68;
+      --gold-bright: #f0cc88;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% -10%, #273541 0, transparent 47%),
+        #101821;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .topbar {
+      height: 68px;
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #26333d;
+      background: #101821d9;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f1eadb;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 13px;
+      transform: rotate(45deg);
+    }
+
+    .brand-mark span { transform: rotate(-45deg); }
+    .topbar-note { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+    main {
+      width: min(1120px, 90vw);
+      margin: 50px auto 70px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #f2ecdf;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 14px 0 34px;
+      color: #aab4b8;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      color: #e9e3d7;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 400;
+    }
+
+    .section-caption { color: var(--muted); font-size: 12px; }
+
+    .eras {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .era-card {
+      min-height: 116px;
+      padding: 18px 17px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: linear-gradient(145deg, #1a2832, #15212b);
+      cursor: pointer;
+      transition: border-color .16s ease, transform .16s ease, background .16s ease;
+    }
+
+    .era-card:hover { border-color: #66717a; transform: translateY(-2px); }
+    .era-card[aria-pressed="true"] { border-color: var(--gold); background: linear-gradient(145deg, #302d28, #1b2831); }
+    .era-date { display: block; margin-bottom: 10px; color: var(--gold-bright); font-size: 11px; letter-spacing: .13em; }
+    .era-name { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 17px; }
+    .era-subtitle { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+    .selection-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #15212b;
+    }
+
+    .country-panel { padding: 22px; }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+
+    .search {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 13px;
+      border: 1px solid #364650;
+      border-radius: 3px;
+      outline: none;
+      background: #101a22;
+      color: #f2ecdf;
+    }
+
+    .search:focus { border-color: var(--gold); box-shadow: 0 0 0 2px #d4ad6825; }
+    .search::placeholder { color: #78878f; }
+
+    .region-filter {
+      flex: 0 0 142px;
+      padding: 0 10px;
+      border: 1px solid #364650;
+      border-radius: 3px;
+      background: #101a22;
+      color: #d7d4ca;
+    }
+
+    .country-list {
+      max-height: 390px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      padding-right: 4px;
+    }
+
+    .country-option {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 11px;
+      text-align: left;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: #1a2832;
+      cursor: pointer;
+    }
+
+    .country-option:hover { border-color: #4a5961; }
+    .country-option[aria-pressed="true"] { border-color: var(--gold); background: #2b2c29; }
+    .country-swatch { width: 4px; height: 28px; flex: 0 0 4px; border-radius: 3px; background: var(--swatch); }
+    .country-name { display: block; overflow: hidden; color: #e7e3da; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .country-region { display: block; margin-top: 3px; color: #8d9ba1; font-size: 10px; }
+
+    .empty-state { grid-column: 1 / -1; padding: 20px 4px; color: var(--muted); font-size: 13px; }
+
+    .details-panel {
+      position: relative;
+      min-height: 360px;
+      padding: 25px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 80% 10%, #d4ad6815, transparent 42%),
+        #17232d;
+    }
+
+    .details-panel::after {
+      position: absolute;
+      right: -25px;
+      bottom: 20px;
+      width: 190px;
+      height: 190px;
+      border: 1px solid #ffffff0a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px #ffffff04, 0 0 0 40px #ffffff03;
+      content: "";
+      pointer-events: none;
+    }
+
+    .detail-kicker { color: var(--gold); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .country-title { margin: 15px 0 8px; color: #f0eadf; font-family: Georgia, "Times New Roman", serif; font-size: 31px; font-weight: 400; line-height: 1.12; }
+    .country-description { max-width: 290px; min-height: 58px; margin: 0; color: #a8b2b5; font-size: 13px; line-height: 1.6; }
+    .detail-rule { height: 1px; margin: 22px 0 16px; border: 0; background: var(--line); }
+    .detail-meta { display: flex; justify-content: space-between; gap: 12px; color: #88979e; font-size: 11px; }
+    .detail-meta strong { color: #ded8ca; font-weight: 500; text-align: right; }
+    .launch-button {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding: 12px 15px;
+      border: 1px solid #dfbd7e;
+      border-radius: 3px;
+      background: var(--gold);
+      color: #20201d;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .launch-button:hover { background: var(--gold-bright); }
+    .launch-button:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #f0cc88; outline-offset: 2px; }
+    .footnote { margin: 19px 0 0; color: #74838a; font-size: 11px; line-height: 1.5; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 2; max-width: min(380px, calc(100vw - 48px)); padding: 13px 16px; border: 1px solid #5b614f; border-radius: 3px; background: #202b2c; color: #e9e3d7; box-shadow: 0 12px 35px #0006; font-size: 13px; }
+    .toast[hidden] { display: none; }
+
+    .campaign-screen { margin-top: 40px; }
+    .campaign-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .campaign-heading h1 { font-size: clamp(32px, 4vw, 46px); }
+    .campaign-heading .intro { margin-bottom: 0; }
+    .back-button, .speed-button, .time-button {
+      padding: 10px 13px;
+      border: 1px solid #40505a;
+      border-radius: 3px;
+      background: #1a2832;
+      color: #d7d4ca;
+      cursor: pointer;
+    }
+
+    .back-button:hover, .speed-button:hover, .time-button:hover { border-color: var(--gold); }
+    .campaign-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 13px; margin-bottom: 16px; }
+    .clock-display { min-width: 190px; margin-right: auto; }
+    .clock-kicker { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .clock-date { color: #f0eadf; font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
+    .time-button { min-width: 96px; border-color: #dfbd7e; background: var(--gold); color: #20201d; font-weight: 700; }
+    .speed-controls { display: flex; gap: 5px; }
+    .speed-button { min-width: 48px; padding: 9px 10px; }
+    .speed-button[aria-pressed="true"] { border-color: var(--gold); background: #3a3328; color: var(--gold-bright); }
+    .campaign-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, .7fr); gap: 16px; align-items: start; }
+    .map-panel, .intel-panel, .event-panel { padding: 20px; }
+    .map-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .map-header h2, .intel-panel h2, .event-panel h2 { font-size: 20px; }
+    .map-era, .map-count { color: var(--muted); font-size: 11px; }
+    .map-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 12px; color: #a4b0b0; font-size: 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 9px; height: 9px; display: inline-block; border: 1px solid #d5e0dc; border-radius: 2px; background: #496d70; }
+    .legend-swatch.player { border-color: #fff0c4; background: #d3a857; }
+    .zoom-controls { display: flex; gap: 5px; }
+    .zoom-controls button { min-width: 32px; padding: 5px 8px; border: 1px solid #40505a; border-radius: 3px; background: #1a2832; color: #d7d4ca; font-size: 11px; cursor: pointer; }
+    .zoom-controls button:hover { border-color: var(--gold); }
+    .world-map-scroll { overflow: auto; border: 1px solid #33464d; border-radius: 3px; background: #10232c; }
+    .world-map { display: block; width: 100%; min-width: 620px; height: auto; background: #10232c; }
+    .map-graticule { fill: none; stroke: #28414a; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .map-equator { fill: none; stroke: #38525a; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .world-country { fill: #263d43; stroke: #80928c; stroke-width: .55; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .12s ease; }
+    .world-country.is-playable { fill: #496d70; }
+    .world-country.is-player { fill: #d3a857; stroke: #fff0c4; stroke-width: 1.1; }
+    .world-country.is-inspected:not(.is-player) { fill: #738c76; stroke: #fff0c4; stroke-width: 1.2; }
+    .world-country:hover { fill: #a2b6a2; }
+    .world-country.is-player:hover { fill: #f0cc88; }
+    .world-country:focus { outline: none; stroke: #fff; stroke-width: 1.6; }
+    .map-label { fill: #82989a; font-size: 14px; letter-spacing: 3px; pointer-events: none; text-anchor: middle; text-transform: uppercase; }
+    .roster-details { margin-top: 12px; border: 1px solid #2e4048; border-radius: 3px; background: #121e27; }
+    .roster-details summary { padding: 11px 13px; color: #c6cfcb; font-size: 11px; cursor: pointer; }
+    .roster-details .world-board { padding: 0 10px 10px; }
+    .world-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .map-region {
+      min-width: 0;
+      min-height: 132px;
+      padding: 12px;
+      border: 1px solid #34434d;
+      border-radius: 3px;
+      background:
+        radial-gradient(ellipse at 85% 12%, #d4ad6810, transparent 40%),
+        linear-gradient(145deg, #1a2932, #17232d);
+    }
+
+    .region-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .region-title { color: #e4dfd4; font-family: Georgia, "Times New Roman", serif; font-size: 15px; }
+    .region-count { color: #86959c; font-size: 10px; white-space: nowrap; }
+    .region-nations { display: flex; flex-wrap: wrap; gap: 5px; }
+    .nation-marker {
+      max-width: 100%;
+      padding: 5px 7px;
+      overflow: hidden;
+      border: 1px solid #394951;
+      border-radius: 2px;
+      background: #101a22;
+      color: #bdc5c4;
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nation-marker:hover { border-color: #85918d; color: #f0eadf; }
+    .nation-marker.is-player { border-color: #c9a560; background: #373126; color: #f0cc88; }
+    .nation-marker[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--gold); }
+    .map-note { margin: 10px 0 0; color: #77868d; font-size: 10px; line-height: 1.5; }
+    .intel-kicker { display: block; margin: 17px 0 7px; color: var(--gold); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .intel-title { margin: 0 0 8px; color: #f0eadf; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 400; }
+    .intel-description { min-height: 57px; margin: 0 0 18px; color: #9eacb0; font-size: 12px; line-height: 1.6; }
+    .intel-fact { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); color: #89979d; font-size: 11px; }
+    .intel-fact strong { color: #ded8ca; font-weight: 500; text-align: right; }
+    .player-badge { display: inline-block; padding: 4px 7px; border: 1px solid #756344; border-radius: 2px; color: var(--gold-bright); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .event-panel { margin-top: 16px; }
+    .event-list { display: flex; flex-direction: column; gap: 7px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .event-list li { padding: 8px 10px; border-left: 2px solid #8e744b; background: #192630; color: #aeb8b7; font-size: 11px; line-height: 1.45; }
+    .campaign-footnote { margin: 13px 0 0; color: #74838a; font-size: 10px; line-height: 1.5; }
+
+    @media (max-width: 760px) {
+      main { margin-top: 36px; }
+      .eras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .selection-layout { grid-template-columns: 1fr; }
+      .details-panel { min-height: 310px; }
+      .country-list { max-height: 310px; }
+      .campaign-layout { grid-template-columns: 1fr; }
+      .world-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .campaign-heading { flex-direction: column; }
+    }
+
+    @media (max-width: 470px) {
+      .topbar { height: 58px; padding: 0 5vw; }
+      .topbar-note { font-size: 9px; }
+      main { width: 90vw; }
+      .country-panel { padding: 17px; }
+      .country-list { grid-template-columns: 1fr; }
+      .region-filter { flex-basis: 118px; }
+      .section-caption { max-width: 120px; text-align: right; }
+      .world-board { grid-template-columns: 1fr; }
+      .campaign-controls { align-items: stretch; }
+      .clock-display { width: 100%; }
+      .campaign-controls .back-button { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><span>✦</span></div><span>Conquer</span></div>
+    <div class="topbar-note">A world of turning points</div>
+  </header>
+
+  <main id="setup-screen">
+    <p class="eyebrow">New campaign</p>
+    <h1>History is yours to shape.</h1>
+    <p class="intro">Choose a time in history, then decide which nation will write its next chapter. From empires before colonization to a world at war—and the present day.</p>
+
+    <section aria-labelledby="era-heading">
+      <div class="section-heading">
+        <h2 id="era-heading">Choose your era</h2>
+        <span class="section-caption">Each era has its own nations</span>
+      </div>
+      <div class="eras" id="era-list" role="group" aria-label="Campaign eras"></div>
+    </section>
+
+    <section aria-labelledby="nation-heading">
+      <div class="section-heading">
+        <h2 id="nation-heading">Select a nation</h2>
+        <span class="section-caption" id="nation-count"></span>
+      </div>
+      <div class="selection-layout">
+        <div class="panel country-panel">
+          <div class="controls">
+            <input class="search" id="search" type="search" placeholder="Search nations..." aria-label="Search nations">
+            <select class="region-filter" id="region-filter" aria-label="Filter by region">
+              <option value="all">All regions</option>
+              <option value="Africa">Africa</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="Americas">Americas</option>
+              <option value="Oceania">Oceania</option>
+              <option value="Middle East">Middle East</option>
+            </select>
+          </div>
+          <div class="country-list" id="country-list" role="listbox" aria-label="Available nations"></div>
+        </div>
+        <aside class="panel details-panel" aria-live="polite">
+          <span class="detail-kicker" id="detail-kicker">Selected nation</span>
+          <h3 class="country-title" id="country-title"></h3>
+          <p class="country-description" id="country-description"></p>
+          <hr class="detail-rule">
+          <div class="detail-meta"><span>Campaign start</span><strong id="campaign-date"></strong></div>
+          <div class="detail-meta" style="margin-top: 11px"><span>Region</span><strong id="country-region"></strong></div>
+          <button class="launch-button" id="launch-button" type="button">Continue with this nation</button>
+        </aside>
+      </div>
+      <p class="footnote">Earlier eras have curated nation rosters. Choose a nation and continue to start a campaign.</p>
+    </section>
+  </main>
+  <main id="campaign-screen" class="campaign-screen" hidden>
+    <div class="campaign-heading">
+      <div>
+        <p class="eyebrow" id="campaign-era-label"></p>
+        <h1 id="campaign-heading"></h1>
+        <p class="intro">Your campaign is underway. Review the regional theaters and watch history advance one day at a time.</p>
+      </div>
+      <button class="back-button" id="leave-campaign" type="button">Back to setup</button>
+    </div>
+
+    <section class="panel campaign-controls" aria-label="Campaign time controls">
+      <div class="clock-display">
+        <span class="clock-kicker" id="clock-state">Paused</span>
+        <strong class="clock-date" id="clock-date"></strong>
+      </div>
+      <button class="time-button" id="toggle-time" type="button">Resume</button>
+      <div class="speed-controls" role="group" aria-label="Game speed">
+        <button class="speed-button" type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button class="speed-button" type="button" data-speed="3" aria-pressed="false">3×</button>
+        <button class="speed-button" type="button" data-speed="5" aria-pressed="false">5×</button>
+      </div>
+      <button class="back-button" id="advance-day" type="button">Advance day</button>
+    </section>
+
+    <div class="campaign-layout">
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <div class="map-header">
+          <h2 id="map-heading">World map</h2>
+          <span class="map-era" id="map-era"></span>
+          <span class="map-count" id="map-count"></span>
+        </div>
+        <div class="map-tools">
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch player"></span>Your nation</span>
+            <span class="legend-item"><span class="legend-swatch"></span>Playable nation</span>
+          </div>
+          <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+            <button id="map-zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="map-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="map-zoom-reset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="world-map-scroll">
+          <svg class="world-map" id="world-map" viewBox="0 0 1100 520" role="img" aria-labelledby="world-map-title world-map-description">
+            <title id="world-map-title">Interactive world map</title>
+            <desc id="world-map-description">Click a country to inspect it. The gold country is your selected nation.</desc>
+            <rect width="1100" height="520" fill="#10232c"></rect>
+            <g class="map-graticule" aria-hidden="true">
+              <path d="M0 87H1100 M0 173H1100 M0 260H1100 M0 347H1100 M0 433H1100"></path>
+              <path d="M183 0V520 M367 0V520 M550 0V520 M733 0V520 M917 0V520"></path>
+            </g>
+            <path class="map-equator" d="M0 260H1100" aria-hidden="true"></path>
+            <g id="world-countries"></g>
+            <g aria-hidden="true">
+              <text class="map-label" x="195" y="185">North America</text>
+              <text class="map-label" x="325" y="390">South America</text>
+              <text class="map-label" x="535" y="160">Europe</text>
+              <text class="map-label" x="535" y="325">Africa</text>
+              <text class="map-label" x="790" y="190">Asia</text>
+              <text class="map-label" x="930" y="405">Oceania</text>
+            </g>
+          </svg>
+        </div>
+        <details class="roster-details">
+          <summary id="roster-summary">Campaign nation roster</summary>
+          <div class="world-board" id="world-board" aria-label="Nation roster"></div>
+        </details>
+        <p class="map-note">Borders show present-day countries, even in historical campaigns. Map data: Made with Natural Earth (public domain).</p>
+      </section>
+
+      <aside class="panel intel-panel" aria-live="polite">
+        <span class="player-badge">Your nation</span>
+        <span class="intel-kicker" id="intel-region"></span>
+        <h2 class="intel-title" id="intel-title"></h2>
+        <p class="intel-description" id="intel-description"></p>
+        <div class="intel-fact"><span>Campaign nation</span><strong id="player-nation"></strong></div>
+        <div class="intel-fact"><span>Era</span><strong id="intel-era"></strong></div>
+        <div class="intel-fact"><span>Campaign date</span><strong id="intel-date"></strong></div>
+      </aside>
+    </div>
+
+    <section class="panel event-panel" aria-labelledby="event-heading">
+      <div class="section-heading">
+        <h2 id="event-heading">Campaign log</h2>
+        <span class="section-caption">Recent milestones</span>
+      </div>
+      <ol class="event-list" id="event-list" aria-live="polite"></ol>
+    </section>
+    <p class="campaign-footnote">Prototype scope: clickable present-day borders and a working campaign clock. Historical borders, diplomacy, warfare, and resources are not implemented yet.</p>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="assets/world-map-data.js"></script>
+  <script>
+    const eras = [
+      { id: "precolonial", date: "1444", name: "Before Colonization", subtitle: "Empires and kingdoms" },
+      { id: "ww1", date: "1914", name: "The Great War", subtitle: "A world on the brink" },
+      { id: "ww2", date: "1936", name: "World War II", subtitle: "The road to conflict" },
+      { id: "modern", date: "2026", name: "Modern World", subtitle: "The present day" }
+    ];
+
+    const modernNations = [
+      ["Africa", "Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cameroon|Central African Republic|Chad|Comoros|Cote d'Ivoire|Democratic Republic of the Congo|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|The Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Republic of the Congo|Rwanda|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe"],
+      ["Asia", "Afghanistan|Armenia|Azerbaijan|Bangladesh|Bhutan|Brunei|Cambodia|China|Georgia|India|Indonesia|Japan|Kazakhstan|Kyrgyzstan|Laos|Malaysia|Maldives|Mongolia|Myanmar|Nepal|North Korea|Pakistan|Philippines|Singapore|South Korea|Sri Lanka|Tajikistan|Thailand|Timor-Leste|Turkmenistan|Uzbekistan|Vietnam"],
+      ["Europe", "Albania|Andorra|Austria|Belarus|Belgium|Bosnia and Herzegovina|Bulgaria|Croatia|Cyprus|Czechia|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Iceland|Ireland|Italy|Latvia|Liechtenstein|Lithuania|Luxembourg|Malta|Moldova|Monaco|Montenegro|Netherlands|North Macedonia|Norway|Poland|Portugal|Romania|Russia|San Marino|Serbia|Slovakia|Slovenia|Spain|Sweden|Switzerland|Ukraine|United Kingdom|Vatican City"],
+      ["Americas", "Antigua and Barbuda|Argentina|Bahamas|Barbados|Belize|Bolivia|Brazil|Canada|Chile|Colombia|Costa Rica|Cuba|Dominica|Dominican Republic|Ecuador|El Salvador|Grenada|Guatemala|Guyana|Haiti|Honduras|Jamaica|Mexico|Nicaragua|Panama|Paraguay|Peru|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Suriname|Trinidad and Tobago|United States|Uruguay|Venezuela"],
+      ["Oceania", "Australia|Fiji|Kiribati|Marshall Islands|Micronesia|Nauru|New Zealand|Palau|Papua New Guinea|Samoa|Solomon Islands|Tonga|Tuvalu|Vanuatu"],
+      ["Middle East", "Bahrain|Iran|Iraq|Israel|Jordan|Kuwait|Lebanon|Oman|Palestine|Qatar|Saudi Arabia|Syria|Turkey|United Arab Emirates|Yemen"]
+    ].flatMap(([region, names]) => names.split("|").map((name) => [name, region]));
+
+    const nationsByEra = {
+      precolonial: [
+        ["Mali Empire", "Africa"], ["Songhai Empire", "Africa"], ["Kingdom of Kongo", "Africa"], ["Ethiopian Empire", "Africa"],
+        ["Ming China", "Asia"], ["Ashikaga Shogunate", "Asia"], ["Delhi Sultanate", "Asia"], ["Vijayanagara Empire", "Asia"],
+        ["Khmer Empire", "Asia"], ["Majapahit", "Asia"], ["Ottoman Empire", "Middle East"], ["Mamluk Sultanate", "Middle East"],
+        ["Kingdom of France", "Europe"], ["Kingdom of England", "Europe"], ["Castile", "Europe"],
+        ["Aztec Triple Alliance", "Americas"], ["Inca Empire", "Americas"], ["Haudenosaunee Confederacy", "Americas"]
+      ],
+      ww1: [
+        ["Austria-Hungary", "Europe"], ["Belgium", "Europe"], ["Bulgaria", "Europe"], ["British Empire", "Europe"],
+        ["France", "Europe"], ["German Empire", "Europe"], ["Greece", "Europe"], ["Italy", "Europe"],
+        ["Montenegro", "Europe"], ["Netherlands", "Europe"], ["Ottoman Empire", "Middle East"], ["Portugal", "Europe"],
+        ["Romania", "Europe"], ["Russian Empire", "Europe"], ["Serbia", "Europe"], ["Spain", "Europe"],
+        ["Sweden", "Europe"], ["United States", "Americas"], ["Japan", "Asia"], ["China", "Asia"],
+        ["Brazil", "Americas"], ["Mexico", "Americas"], ["Persia", "Middle East"], ["Ethiopia", "Africa"]
+      ],
+      ww2: [
+        ["Australia", "Oceania"], ["Belgium", "Europe"], ["Brazil", "Americas"], ["Canada", "Americas"],
+        ["China", "Asia"], ["Czechoslovakia", "Europe"], ["Finland", "Europe"], ["France", "Europe"],
+        ["Germany", "Europe"], ["Greece", "Europe"], ["Hungary", "Europe"], ["Italy", "Europe"],
+        ["Japan", "Asia"], ["Mexico", "Americas"], ["Netherlands", "Europe"], ["New Zealand", "Oceania"],
+        ["Norway", "Europe"], ["Poland", "Europe"], ["Romania", "Europe"], ["Soviet Union", "Europe"],
+        ["Spain", "Europe"], ["Sweden", "Europe"], ["Turkey", "Middle East"], ["United Kingdom", "Europe"],
+        ["United States", "Americas"], ["Yugoslavia", "Europe"]
+      ],
+      modern: modernNations
+    };
+
+    const eraById = Object.fromEntries(eras.map((era) => [era.id, era]));
+    let activeEra = "ww2";
+    let activeNation = null;
+    let toastTimer;
+    let campaignEra = null;
+    let campaignNation = null;
+    let inspectedNation = null;
+    let campaignDate = null;
+    let campaignPaused = true;
+    let campaignSpeed = 1;
+    let campaignTimer = null;
+    let inspectedRegion = null;
+    let inspectedNationPlayable = true;
+    let mapZoom = 1;
+    let mapCenter = { x: 550, y: 260 };
+    const regionOrder = ["Americas", "Europe", "Africa", "Middle East", "Asia", "Oceania"];
+    const mapAliases = {
+      "unitedstatesofamerica": ["United States"],
+      "unitedrepublicoftanzania": ["Tanzania"],
+      "easttimor": ["Timor-Leste"],
+      "czechia": ["Czechia", "Czechoslovakia"],
+      "russia": ["Russia", "Soviet Union", "Russian Empire"],
+      "serbia": ["Serbia", "Yugoslavia"],
+      "austria": ["Austria", "Austria-Hungary"],
+      "hungary": ["Hungary", "Austria-Hungary"],
+      "turkey": ["Turkey", "Ottoman Empire"],
+      "iran": ["Iran", "Persia"],
+      "unitedkingdom": ["United Kingdom", "British Empire", "Kingdom of England"],
+      "france": ["France", "Kingdom of France"],
+      "germany": ["Germany", "German Empire"],
+      "china": ["China", "Ming China"],
+      "japan": ["Japan", "Ashikaga Shogunate"],
+      "india": ["India", "Vijayanagara Empire", "Delhi Sultanate"],
+      "cambodia": ["Cambodia", "Khmer Empire"],
+      "indonesia": ["Indonesia", "Majapahit"],
+      "mali": ["Mali", "Mali Empire", "Songhai Empire"],
+      "republicofthecongo": ["Republic of the Congo", "Kingdom of Kongo"],
+      "ethiopia": ["Ethiopia", "Ethiopian Empire"],
+      "egypt": ["Egypt", "Mamluk Sultanate"],
+      "mexico": ["Mexico", "Aztec Triple Alliance"],
+      "peru": ["Peru", "Inca Empire"],
+      "spain": ["Spain", "Castile"],
+      "canada": ["Canada", "Haudenosaunee Confederacy"],
+      "slovakia": ["Slovakia", "Czechoslovakia"],
+      "bosniaandherzegovina": ["Bosnia and Herzegovina", "Yugoslavia"]
+    };
+
+    const eraList = document.getElementById("era-list");
+    const countryList = document.getElementById("country-list");
+    const search = document.getElementById("search");
+    const regionFilter = document.getElementById("region-filter");
+
+    function nationColor(name) {
+      let hash = 0;
+      for (const character of name) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+      return `hsl(${hash % 360} 42% 55%)`;
+    }
+
+    function renderEras() {
+      eraList.innerHTML = "";
+      for (const era of eras) {
+        const button = document.createElement("button");
+        button.className = "era-card";
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(era.id === activeEra));
+        button.innerHTML = `<span class="era-date">${era.date}</span><span class="era-name">${era.name}</span><span class="era-subtitle">${era.subtitle}</span>`;
+        button.addEventListener("click", () => {
+          activeEra = era.id;
+          activeNation = null;
+          render();
+        });
+        eraList.append(button);
+      }
+    }
+
+    function getVisibleNations() {
+      const query = search.value.trim().toLocaleLowerCase();
+      const region = regionFilter.value;
+      return nationsByEra[activeEra]
+        .map(([name, nationRegion]) => ({ name, region: nationRegion }))
+        .filter((nation) => (region === "all" || nation.region === region) && nation.name.toLocaleLowerCase().includes(query))
+        .sort((left, right) => left.name.localeCompare(right.name));
+    }
+
+    function renderCountries() {
+      const visibleNations = getVisibleNations();
+      countryList.innerHTML = "";
+      document.getElementById("nation-count").textContent = `${visibleNations.length} of ${nationsByEra[activeEra].length} nations`;
+      if (!visibleNations.length) {
+        countryList.innerHTML = '<div class="empty-state">No nations match. Try another name or region.</div>';
+        return;
+      }
+
+      for (const nation of visibleNations) {
+        const button = document.createElement("button");
+        button.className = "country-option";
+        button.type = "button";
+        button.setAttribute("role", "option");
+        button.setAttribute("aria-selected", String(activeNation === nation.name));
+        button.setAttribute("aria-pressed", String(activeNation === nation.name));
+        button.innerHTML = `<span class="country-swatch" style="--swatch:${nationColor(nation.name)}" aria-hidden="true"></span><span><span class="country-name">${nation.name}</span><span class="country-region">${nation.region}</span></span>`;
+        button.addEventListener("click", () => {
+          activeNation = nation.name;
+          renderCountries();
+          renderDetails();
+        });
+        countryList.append(button);
+      }
+    }
+
+    function renderDetails() {
+      const era = eraById[activeEra];
+      const selectedNation = nationsByEra[activeEra].find(([name]) => name === activeNation);
+      const title = document.getElementById("country-title");
+      const description = document.getElementById("country-description");
+      document.getElementById("detail-kicker").textContent = selectedNation ? "Selected nation" : "Choose your nation";
+      title.textContent = activeNation || "Select a country";
+      description.textContent = selectedNation
+        ? `${activeNation} will be your starting nation in ${era.name.toLowerCase()}. Choose carefully—every campaign begins with a different world.`
+        : "Browse the roster, or search for a nation to see your campaign details.";
+      document.getElementById("campaign-date").textContent = `${era.date} · ${era.name}`;
+      document.getElementById("country-region").textContent = selectedNation ? selectedNation[1] : "—";
+      document.getElementById("launch-button").disabled = !selectedNation;
+      document.getElementById("launch-button").style.opacity = selectedNation ? "1" : ".5";
+    }
+
+    function render() {
+      renderEras();
+      renderCountries();
+      renderDetails();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 4000);
+    }
+
+    function formattedCampaignDate() {
+      return campaignDate.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function appendCampaignEvent(message) {
+      const eventList = document.getElementById("event-list");
+      const item = document.createElement("li");
+      item.textContent = `${formattedCampaignDate()} — ${message}`;
+      eventList.prepend(item);
+      while (eventList.children.length > 10) eventList.lastElementChild.remove();
+    }
+
+    function renderCampaignClock() {
+      const dateText = formattedCampaignDate();
+      document.getElementById("clock-date").textContent = dateText;
+      document.getElementById("intel-date").textContent = dateText;
+      document.getElementById("clock-state").textContent = campaignPaused ? "Paused" : `Running · ${campaignSpeed}×`;
+      const toggleButton = document.getElementById("toggle-time");
+      toggleButton.textContent = campaignPaused ? "Resume" : "Pause";
+      toggleButton.setAttribute("aria-label", campaignPaused ? "Resume campaign time" : "Pause campaign time");
+      document.querySelectorAll(".speed-button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.speed) === campaignSpeed));
+      });
+    }
+
+    function renderCampaignMap() {
+      document.getElementById("map-era").textContent = `${campaignEra.date} · ${campaignEra.name}`;
+      document.getElementById("map-count").textContent = `${visibleMapCountries().length} map areas`;
+      renderWorldMap();
+      renderNationRoster();
+      updateMapZoom();
+    }
+
+    function renderCampaignIntel() {
+      document.getElementById("intel-region").textContent = inspectedRegion || "Map";
+      document.getElementById("intel-title").textContent = inspectedNation;
+      document.getElementById("intel-description").textContent = !inspectedNationPlayable
+        ? `${inspectedNation} is shown with present-day borders and is not in this era's playable roster.`
+        : inspectedNation === campaignNation
+          ? "You lead this nation. The campaign clock is ready when you are."
+          : `${inspectedNation} is another nation in this campaign. You remain in command of ${campaignNation}.`;
+      document.getElementById("player-nation").textContent = campaignNation;
+      document.getElementById("intel-era").textContent = campaignEra.name;
+    }
+
+    function updateMapZoom() {
+      const width = 1100 / mapZoom;
+      const height = 520 / mapZoom;
+      const x = Math.max(0, Math.min(1100 - width, mapCenter.x - width / 2));
+      const y = Math.max(0, Math.min(520 - height, mapCenter.y - height / 2));
+      document.getElementById("world-map").setAttribute("viewBox", `${x} ${y} ${width} ${height}`);
+    }
+
+    function visibleMapCountries() {
+      return window.WORLD_COUNTRIES.filter((country) => country.continent !== "Antarctica" && country.continent !== "Seven seas (open ocean)");
+    }
+
+    function renderCampaign() {
+      document.getElementById("campaign-era-label").textContent = `${campaignEra.date} · ${campaignEra.name}`;
+      document.getElementById("campaign-heading").textContent = `${campaignNation}`;
+      renderCampaignClock();
+      renderCampaignMap();
+      renderCampaignIntel();
+    }
+
+    function advanceCampaignDay(manual) {
+      const previousMonth = campaignDate.getUTCMonth();
+      const previousYear = campaignDate.getUTCFullYear();
+      campaignDate = new Date(Date.UTC(previousYear, previousMonth, campaignDate.getUTCDate() + 1));
+      renderCampaignClock();
+
+      if (campaignDate.getUTCFullYear() !== previousYear) {
+        appendCampaignEvent("A new year begins.");
+      } else if (campaignDate.getUTCMonth() !== previousMonth) {
+        appendCampaignEvent("A new month begins.");
+      } else if (manual) {
+        appendCampaignEvent("One day passes.");
+      }
+    }
+
+    function restartCampaignTimer() {
+      clearInterval(campaignTimer);
+      campaignTimer = campaignPaused ? null : setInterval(() => advanceCampaignDay(false), 1000 / campaignSpeed);
+    }
+
+    function normalizeMapName(name) {
+      return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function mapNationCandidates(mapName) {
+      return mapAliases[normalizeMapName(mapName)] || [mapName];
+    }
+
+    function findPlayableMapNation(mapName) {
+      const candidateNames = mapNationCandidates(mapName).map(normalizeMapName);
+      return nationsByEra[campaignEra.id].find(([name]) => candidateNames.includes(normalizeMapName(name))) || null;
+    }
+
+    function mapRegionName(continent) {
+      if (continent === "North America" || continent === "South America") return "Americas";
+      return continent;
+    }
+
+    function inspectMapCountry(country) {
+      const path = [...document.querySelectorAll(".world-country")].find((item) => item.dataset.mapName === country.name);
+      if (path) centerMapOnPath(path);
+      const playableNation = findPlayableMapNation(country.name);
+      if (playableNation) {
+        inspectedNation = playableNation[0];
+        inspectedRegion = playableNation[1];
+        inspectedNationPlayable = true;
+      } else {
+        inspectedNation = country.name;
+        inspectedRegion = mapRegionName(country.continent);
+        inspectedNationPlayable = false;
+      }
+      renderCampaignMap();
+      renderCampaignIntel();
+    }
+
+    function centerMapOnPath(path) {
+      const bounds = path.getBBox();
+      mapCenter = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+      updateMapZoom();
+    }
+
+    function centerMapOnNation(nationName) {
+      const country = visibleMapCountries().find((feature) => {
+        const playableNation = findPlayableMapNation(feature.name);
+        return playableNation && playableNation[0] === nationName;
+      });
+      if (!country) return;
+      const path = [...document.querySelectorAll(".world-country")].find((item) => item.dataset.mapName === country.name);
+      if (path) centerMapOnPath(path);
+    }
+
+    function renderWorldMap() {
+      const layer = document.getElementById("world-countries");
+      layer.replaceChildren();
+
+      for (const country of visibleMapCountries()) {
+        const playableNation = findPlayableMapNation(country.name);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const isPlayer = playableNation && playableNation[0] === campaignNation;
+        const isInspected = (playableNation && playableNation[0] === inspectedNation) || country.name === inspectedNation;
+        const classes = ["world-country"];
+        if (playableNation) classes.push("is-playable");
+        if (isPlayer) classes.push("is-player");
+        if (isInspected) classes.push("is-inspected");
+        path.setAttribute("class", classes.join(" "));
+        path.setAttribute("d", country.d);
+        path.dataset.mapName = country.name;
+        path.setAttribute("fill-rule", "evenodd");
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        path.setAttribute("aria-label", `${country.name}${isPlayer ? ", your nation" : playableNation ? ", playable in this era" : ""}`);
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = country.name;
+        path.append(title);
+        path.addEventListener("click", () => inspectMapCountry(country));
+        path.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            inspectMapCountry(country);
+          }
+        });
+        layer.append(path);
+      }
+    }
+
+    function renderNationRoster() {
+      const worldBoard = document.getElementById("world-board");
+      worldBoard.innerHTML = "";
+      const nations = nationsByEra[campaignEra.id];
+      document.getElementById("roster-summary").textContent = `Campaign nation roster · ${nations.length} nations`;
+
+      for (const region of regionOrder) {
+        const regionalNations = nations.filter(([, nationRegion]) => nationRegion === region);
+        const regionCard = document.createElement("section");
+        regionCard.className = "map-region";
+        const header = document.createElement("div");
+        header.className = "region-header";
+        header.innerHTML = `<span class="region-title">${region}</span><span class="region-count">${regionalNations.length} nations</span>`;
+        const nationContainer = document.createElement("div");
+        nationContainer.className = "region-nations";
+        if (!regionalNations.length) {
+          nationContainer.innerHTML = '<span class="region-count">No playable nations</span>';
+        }
+
+        for (const [name] of regionalNations) {
+          const button = document.createElement("button");
+          button.className = `nation-marker${name === campaignNation ? " is-player" : ""}`;
+          button.type = "button";
+          button.textContent = name;
+          button.setAttribute("aria-pressed", String(name === inspectedNation));
+          button.addEventListener("click", () => {
+            inspectedNation = name;
+            inspectedRegion = regionalNations.find(([nationName]) => nationName === name)[1];
+            inspectedNationPlayable = true;
+            renderCampaignMap();
+            renderCampaignIntel();
+            centerMapOnNation(name);
+          });
+          nationContainer.append(button);
+        }
+
+        regionCard.append(header, nationContainer);
+        worldBoard.append(regionCard);
+      }
+    }
+
+    function startCampaign() {
+      if (!Array.isArray(window.WORLD_COUNTRIES) || !window.WORLD_COUNTRIES.length) {
+        showToast("World map data could not be loaded. Reload the page and try again.");
+        return;
+      }
+      campaignEra = eraById[activeEra];
+      campaignNation = activeNation;
+      inspectedNation = activeNation;
+      inspectedRegion = nationsByEra[activeEra].find(([name]) => name === activeNation)[1];
+      inspectedNationPlayable = true;
+      campaignDate = new Date(Date.UTC(Number(campaignEra.date), 0, 1));
+      campaignPaused = true;
+      campaignSpeed = 1;
+      mapZoom = 1;
+      mapCenter = { x: 550, y: 260 };
+      clearInterval(campaignTimer);
+      document.getElementById("setup-screen").hidden = true;
+      document.getElementById("campaign-screen").hidden = false;
+      document.title = `${campaignNation} — Conquer`;
+      document.getElementById("event-list").replaceChildren();
+      renderCampaign();
+      centerMapOnNation(campaignNation);
+      appendCampaignEvent(`Campaign begins under ${campaignNation}.`);
+      window.scrollTo(0, 0);
+    }
+
+    function leaveCampaign() {
+      clearInterval(campaignTimer);
+      campaignTimer = null;
+      document.getElementById("campaign-screen").hidden = true;
+      document.getElementById("setup-screen").hidden = false;
+      document.title = "Conquer — Choose a campaign";
+      window.scrollTo(0, 0);
+    }
+
+    search.addEventListener("input", renderCountries);
+    regionFilter.addEventListener("change", renderCountries);
+    document.getElementById("launch-button").addEventListener("click", () => {
+      if (!activeNation) return;
+      startCampaign();
+    });
+    document.getElementById("leave-campaign").addEventListener("click", leaveCampaign);
+    document.getElementById("toggle-time").addEventListener("click", () => {
+      campaignPaused = !campaignPaused;
+      renderCampaignClock();
+      restartCampaignTimer();
+    });
+    document.getElementById("advance-day").addEventListener("click", () => advanceCampaignDay(true));
+    document.querySelectorAll(".speed-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        campaignSpeed = Number(button.dataset.speed);
+        renderCampaignClock();
+        restartCampaignTimer();
+      });
+    });
+    document.getElementById("map-zoom-in").addEventListener("click", () => {
+      mapZoom = Math.min(4, mapZoom * 1.5);
+      updateMapZoom();
+    });
+    document.getElementById("map-zoom-out").addEventListener("click", () => {
+      mapZoom = Math.max(1, mapZoom / 1.5);
+      updateMapZoom();
+    });
+    document.getElementById("map-zoom-reset").addEventListener("click", () => {
+      mapZoom = 1;
+      updateMapZoom();
+    });
+
+    render();
+  </script>
+</body>
+</html>
