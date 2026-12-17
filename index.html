@@ -441,6 +441,25 @@
     .economy-queue li { display: flex; justify-content: space-between; gap: 6px; padding: 6px 7px; background: #111c25; color: #c3cbc8; font-size: 9px; }
     .economy-empty { color: #7e8d93; font-size: 9px; }
     .economy-note { margin: 8px 0 0; color: #74838a; font-size: 9px; line-height: 1.4; }
+    .army-panel { margin-top: 15px; padding-top: 12px; border-top: 1px solid #35444d; }
+    .army-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .army-heading h3 { margin: 0; color: #e9e3d7; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 400; }
+    .army-caption { color: #87959b; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+    .army-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .army-stat { min-width: 0; padding: 7px 8px; border: 1px solid #2d3d46; background: #111c25; }
+    .army-stat span { display: block; color: #8e9ba0; font-size: 9px; }
+    .army-stat strong { display: block; margin-top: 3px; color: #e6dfd1; font-size: 12px; }
+    .army-location { margin: 9px 0 8px; color: #aeb8b7; font-size: 10px; }
+    .army-location strong { color: #e6dfd1; }
+    .army-recruit-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .army-button { min-width: 0; padding: 7px 5px; border: 1px solid #394a53; border-radius: 2px; background: #1a2832; color: #d7d4ca; font-size: 9px; cursor: pointer; }
+    .army-button:hover:not(:disabled) { border-color: var(--gold); }
+    .army-button:disabled { opacity: .48; cursor: not-allowed; }
+    .army-queue { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .army-queue li { display: flex; justify-content: space-between; gap: 6px; padding: 6px 7px; background: #111c25; color: #c3cbc8; font-size: 9px; }
+    .army-order { width: 100%; margin-top: 8px; padding: 7px 8px; border: 1px solid #756344; border-radius: 2px; background: #373126; color: #f0cc88; font-size: 10px; cursor: pointer; }
+    .army-order:hover:not(:disabled) { background: #49402f; }
+    .army-order:disabled { opacity: .48; cursor: not-allowed; }
     .event-panel { flex: 0 0 82px; min-height: 0; margin: 0; padding: 7px 12px; overflow: auto; border-radius: 0; border-right: 0; border-bottom: 0; border-left: 0; }
     .event-panel .section-heading { margin: 0; }
     .event-panel h2 { font-size: 15px; }
@@ -633,6 +652,26 @@
           <h4 class="queue-heading">Construction queue</h4>
           <ol class="economy-queue" id="economy-queue" aria-live="polite"></ol>
           <p class="economy-note">Values are abstract gameplay estimates, not historical statistics. Construction advances one day at a time.</p>
+          <section class="army-panel" aria-labelledby="army-heading">
+            <div class="army-heading">
+              <h3 id="army-heading">National army</h3>
+              <span class="army-caption">Field command</span>
+            </div>
+            <div class="army-stats" aria-live="polite">
+              <div class="army-stat"><span>Manpower</span><strong id="army-manpower"></strong></div>
+              <div class="army-stat"><span>Readiness</span><strong id="army-readiness"></strong></div>
+              <div class="army-stat"><span>Morale</span><strong id="army-morale"></strong></div>
+              <div class="army-stat"><span>Army strength</span><strong id="army-strength"></strong></div>
+            </div>
+            <p class="army-location">Current location: <strong id="army-location"></strong></p>
+            <div class="army-recruit-buttons" aria-label="Recruit army units">
+              <button class="army-button" type="button" data-unit="first"></button>
+              <button class="army-button" type="button" data-unit="second"></button>
+              <button class="army-button" type="button" data-unit="third"></button>
+            </div>
+            <ol class="army-queue" id="army-queue" aria-live="polite"></ol>
+            <button class="army-order" id="army-order" type="button"></button>
+          </section>
         </section>
       </aside>
     </div>
@@ -708,6 +747,7 @@
     let inspectedRegion = null;
     let inspectedNationPlayable = true;
     let economyState = null;
+    let armyState = null;
     let mapZoom = 1;
     let mapCenter = { x: 550, y: 260 };
     let mapDrag = null;
@@ -717,6 +757,28 @@
       civilian: { label: "Civilian factory", cost: 900, days: 75, level: "civilianIndustry" },
       military: { label: "Military factory", cost: 1200, days: 90, level: "militaryIndustry" },
       infrastructure: { label: "Infrastructure", cost: 650, days: 55, level: "infrastructure" }
+    };
+    const armyTypesByEra = {
+      precolonial: [
+        { id: "levies", label: "Levies", cost: 280, manpower: 18, days: 35, strength: 18 },
+        { id: "cavalry", label: "Cavalry", cost: 520, manpower: 12, days: 55, strength: 24 },
+        { id: "archers", label: "Archers", cost: 360, manpower: 15, days: 45, strength: 21 }
+      ],
+      ww1: [
+        { id: "infantry", label: "Infantry division", cost: 460, manpower: 20, days: 45, strength: 24 },
+        { id: "cavalry", label: "Cavalry brigade", cost: 620, manpower: 14, days: 60, strength: 28 },
+        { id: "artillery", label: "Artillery battery", cost: 760, manpower: 10, days: 70, strength: 32 }
+      ],
+      ww2: [
+        { id: "infantry", label: "Infantry division", cost: 520, manpower: 22, days: 50, strength: 26 },
+        { id: "tanks", label: "Tank brigade", cost: 980, manpower: 12, days: 85, strength: 38 },
+        { id: "artillery", label: "Artillery corps", cost: 820, manpower: 14, days: 72, strength: 34 }
+      ],
+      modern: [
+        { id: "infantry", label: "Infantry battalion", cost: 680, manpower: 18, days: 55, strength: 28 },
+        { id: "armor", label: "Armored battalion", cost: 1250, manpower: 14, days: 95, strength: 42 },
+        { id: "airdefense", label: "Air-defense unit", cost: 1050, manpower: 10, days: 80, strength: 36 }
+      ]
     };
     const mapAliases = {
       "unitedstatesofamerica": ["United States"],
@@ -890,6 +952,7 @@
           : `${inspectedNation} is another nation in this campaign. You remain in command of ${campaignNation}.`;
       document.getElementById("player-nation").textContent = campaignNation;
       document.getElementById("intel-era").textContent = campaignEra.name;
+      renderCampaignArmy();
     }
 
     function createCampaignEconomy(nation) {
@@ -907,10 +970,26 @@
       };
     }
 
+    function createCampaignArmy(nation) {
+      let seed = 5381;
+      for (const character of nation) seed = Math.imul(seed ^ character.charCodeAt(0), 33) >>> 0;
+      return {
+        manpower: 80 + seed % 70,
+        readiness: 60 + (seed >>> 5) % 31,
+        morale: 65 + (seed >>> 9) % 26,
+        location: nation,
+        deployment: null,
+        units: {},
+        queue: []
+      };
+    }
+
     function calculateDailyBalance() {
       const taxIncome = Math.round(economyState.populationIndex * economyState.taxRate * 3);
       const industryIncome = economyState.civilianIndustry * 5 + economyState.infrastructure * 2;
-      const upkeep = Math.round(economyState.militaryIndustry * 3 + economyState.infrastructure * 0.75);
+      const armyStrength = armyState ? getArmyStrength() : 0;
+      const armyUpkeep = Math.round(armyStrength * 0.35);
+      const upkeep = Math.round(economyState.militaryIndustry * 3 + economyState.infrastructure * 0.75 + armyUpkeep);
       return { net: taxIncome + industryIncome - upkeep };
     }
 
@@ -971,6 +1050,143 @@
       renderCampaignEconomy();
     }
 
+    function getArmyUnitTypes() {
+      return armyTypesByEra[campaignEra.id] || armyTypesByEra.modern;
+    }
+
+    function getArmyStrength() {
+      if (!armyState) return 0;
+      const unitTypes = getArmyUnitTypes();
+      return unitTypes.reduce((total, unit) => total + (armyState.units[unit.id] || 0) * unit.strength, 0);
+    }
+
+    function renderCampaignArmy() {
+      if (!armyState) return;
+      const unitTypes = getArmyUnitTypes();
+      document.getElementById("army-manpower").textContent = `${armyState.manpower}`;
+      document.getElementById("army-readiness").textContent = `${armyState.readiness}%`;
+      document.getElementById("army-morale").textContent = `${armyState.morale}%`;
+      document.getElementById("army-strength").textContent = `${getArmyStrength()} pts`;
+      document.getElementById("army-location").textContent = armyState.location;
+
+      document.querySelectorAll(".army-button").forEach((button, index) => {
+        const unit = unitTypes[index];
+        if (!unit) {
+          button.hidden = true;
+          return;
+        }
+        button.hidden = false;
+        button.dataset.unitId = unit.id;
+        button.textContent = `${unit.label} · ${unit.cost}`;
+        button.disabled = economyState.treasury < unit.cost
+          || armyState.manpower < unit.manpower
+          || armyState.queue.length >= 4;
+      });
+
+      const queue = document.getElementById("army-queue");
+      queue.replaceChildren();
+      if (!armyState.queue.length) {
+        const empty = document.createElement("li");
+        empty.textContent = "No units in training";
+        queue.append(empty);
+      } else {
+        armyState.queue.forEach((project, index) => {
+          const unit = unitTypes.find((item) => item.id === project.unitId);
+          const item = document.createElement("li");
+          item.innerHTML = `<span>${index === 0 ? "Training: " : "Queued: "}${unit.label}</span><span>${project.daysRemaining} days</span>`;
+          queue.append(item);
+        });
+      }
+
+      const orderButton = document.getElementById("army-order");
+      const isHome = armyState.location === campaignNation;
+      if (armyState.deployment) {
+        orderButton.disabled = false;
+        orderButton.textContent = `Recall army from ${armyState.location} · ${armyState.deployment.daysRemaining} days`;
+      } else if (inspectedNation && inspectedNation !== armyState.location) {
+        orderButton.disabled = !getArmyStrength();
+        orderButton.textContent = `Deploy army to ${inspectedNation}`;
+      } else {
+        orderButton.disabled = false;
+        orderButton.textContent = isHome ? "Hold position" : "Return to capital";
+      }
+    }
+
+    function queueArmyUnit(unitId) {
+      if (!armyState || !economyState) return;
+      const unit = getArmyUnitTypes().find((item) => item.id === unitId);
+      if (!unit) return;
+      if (armyState.queue.length >= 4) {
+        showToast("Army training queue is full.");
+        return;
+      }
+      if (economyState.treasury < unit.cost) {
+        showToast(`Not enough funds to recruit ${unit.label.toLowerCase()}.`);
+        return;
+      }
+      if (armyState.manpower < unit.manpower) {
+        showToast("Not enough available manpower.");
+        return;
+      }
+      economyState.treasury -= unit.cost;
+      armyState.manpower -= unit.manpower;
+      armyState.queue.push({ unitId: unit.id, daysRemaining: unit.days });
+      appendCampaignEvent(`${unit.label} recruitment ordered.`);
+      renderCampaignEconomy();
+      renderCampaignArmy();
+    }
+
+    function deployOrRecallArmy() {
+      if (!armyState) return;
+      if (armyState.deployment) {
+        const destination = campaignNation;
+        armyState.deployment = { destination, origin: armyState.location, daysRemaining: 5 };
+        armyState.location = "Marching home";
+        appendCampaignEvent(`Army ordered to return to ${campaignNation}.`);
+      } else if (inspectedNation && inspectedNation !== armyState.location) {
+        if (!getArmyStrength()) {
+          showToast("Recruit an army unit before deploying.");
+          return;
+        }
+        armyState.deployment = { destination: inspectedNation, origin: armyState.location, daysRemaining: 5 };
+        armyState.location = `Marching to ${inspectedNation}`;
+        appendCampaignEvent(`Army marching toward ${inspectedNation}.`);
+      } else if (armyState.location !== campaignNation) {
+        armyState.location = campaignNation;
+        armyState.deployment = null;
+        appendCampaignEvent(`Army returned to ${campaignNation}.`);
+      } else {
+        armyState.readiness = Math.min(100, armyState.readiness + 2);
+        armyState.morale = Math.min(100, armyState.morale + 1);
+        appendCampaignEvent("The army held a readiness exercise.");
+      }
+      renderCampaignArmy();
+    }
+
+    function advanceCampaignArmyDay() {
+      if (!armyState) return;
+      const project = armyState.queue[0];
+      if (project) {
+        project.daysRemaining -= 1;
+        if (project.daysRemaining <= 0) {
+          const unit = getArmyUnitTypes().find((item) => item.id === project.unitId);
+          armyState.units[unit.id] = (armyState.units[unit.id] || 0) + 1;
+          armyState.queue.shift();
+          armyState.readiness = Math.max(0, armyState.readiness - 2);
+          appendCampaignEvent(`${unit.label} completed training.`);
+        }
+      }
+      if (armyState.deployment) {
+        armyState.deployment.daysRemaining -= 1;
+        if (armyState.deployment.daysRemaining <= 0) {
+          armyState.location = armyState.deployment.destination;
+          appendCampaignEvent(`Army arrived at ${armyState.location}.`);
+          armyState.deployment = null;
+        }
+      }
+      renderCampaignArmy();
+    }
+
     function advanceCampaignEconomyDay() {
       economyState.treasury += calculateDailyBalance().net;
       const project = economyState.queue[0];
@@ -1005,6 +1221,7 @@
       renderCampaignMap();
       renderCampaignIntel();
       renderCampaignEconomy();
+      renderCampaignArmy();
     }
 
     function advanceCampaignDay(manual) {
@@ -1012,6 +1229,7 @@
       const previousYear = campaignDate.getUTCFullYear();
       campaignDate = new Date(Date.UTC(previousYear, previousMonth, campaignDate.getUTCDate() + 1));
       advanceCampaignEconomyDay();
+      advanceCampaignArmyDay();
       renderCampaignClock();
 
       if (campaignDate.getUTCFullYear() !== previousYear) {
@@ -1164,6 +1382,7 @@
       campaignEra = eraById[activeEra];
       campaignNation = activeNation;
       economyState = createCampaignEconomy(campaignNation);
+      armyState = createCampaignArmy(campaignNation);
       inspectedNation = activeNation;
       inspectedRegion = nationsByEra[activeEra].find(([name]) => name === activeNation)[1];
       inspectedNationPlayable = true;
@@ -1224,6 +1443,10 @@
     document.querySelectorAll(".building-button").forEach((button) => {
       button.addEventListener("click", () => queueBuilding(button.dataset.building));
     });
+    document.querySelectorAll(".army-button").forEach((button) => {
+      button.addEventListener("click", () => queueArmyUnit(button.dataset.unitId));
+    });
+    document.getElementById("army-order").addEventListener("click", deployOrRecallArmy);
     document.querySelectorAll(".speed-button").forEach((button) => {
       button.addEventListener("click", () => {
         campaignSpeed = Number(button.dataset.speed);

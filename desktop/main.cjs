@@ -10,6 +10,7 @@ function openExternalLink(url) {
 
 function createWindow() {
   const gameUrl = pathToFileURL(path.resolve(__dirname, "..", "index.html")).href;
+  console.log(`Starting Conquer from ${gameUrl}`);
   const window = new BrowserWindow({
     width: 1440,
     height: 900,
@@ -37,6 +38,7 @@ function createWindow() {
 
   Menu.setApplicationMenu(null);
   window.once("ready-to-show", () => {
+    console.log("Conquer window is ready");
     window.maximize();
     window.show();
   });

@@ -36,6 +36,9 @@ treasury with tax policies and construction projects for civilian industry,
 military industry, and infrastructure. Economy values are generated for
 gameplay and are not historical statistics. Borders use present-day countries
 in every era; province maps, warfare, and diplomacy are not implemented yet.
+Recruit era-specific army units, train them on the campaign timeline, and
+deploy or recall the national army across the world map. Army size and upkeep
+are abstract gameplay values and do not represent real military forces.
 
 Map boundaries are from [Natural Earth](https://www.naturalearthdata.com/),
 public-domain data. Open `index.html` directly; no server or build step is
