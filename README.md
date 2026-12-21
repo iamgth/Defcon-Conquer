@@ -19,7 +19,10 @@ opens in its own Windows app window and runs offline after installation.
 
 To check for updates automatically, download `Start-Game.bat` from the
 repository and double-click it. It installs the latest release, then starts
-Conquer; if an update cannot be reached, it starts the installed version.
+Conquer. The launcher checks the installed app's version, downloads and
+validates a newer installer when available, and preserves the previous launcher
+if its own update fails. If GitHub cannot be reached, it starts the installed
+version.
 
 ### Build from source
 
