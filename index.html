@@ -298,6 +298,7 @@
     .map-era, .map-count { color: var(--muted); font-size: 11px; }
     .map-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
     .map-legend { display: flex; flex-wrap: wrap; gap: 12px; color: #a4b0b0; font-size: 10px; }
+    #era-faction-legend { display: contents; }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .legend-swatch { width: 9px; height: 9px; display: inline-block; border: 1px solid #d5e0dc; border-radius: 2px; background: #496d70; }
     .legend-swatch.player { border-color: #fff0c4; background: #d3a857; }
@@ -312,10 +313,50 @@
     .world-country.is-playable { fill: #496d70; }
     .world-country.is-player { fill: #d3a857; stroke: #fff0c4; stroke-width: 1.1; }
     .world-country.is-inspected:not(.is-player) { fill: #738c76; stroke: #fff0c4; stroke-width: 1.2; }
+    .world-country.is-at-war:not(.is-player):not(.is-inspected) { fill: #87494b; stroke: #e8a1a0; }
     .world-country:hover { fill: #a2b6a2; }
     .world-country.is-player:hover { fill: #f0cc88; }
     .world-country:focus { outline: none; stroke: #fff; stroke-width: 1.6; }
     .map-label { fill: #82989a; font-size: 14px; letter-spacing: 3px; pointer-events: none; text-anchor: middle; text-transform: uppercase; }
+    .map-route { fill: none; stroke: #d6b46e; stroke-width: 2; stroke-dasharray: 7 5; opacity: .75; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .map-route-label { fill: #f2dba8; font-size: 10px; letter-spacing: 1px; paint-order: stroke; stroke: #10232c; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+    .war-front-route { fill: none; stroke: #e17c70; stroke-width: 2.5; stroke-dasharray: 4 4; opacity: .9; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .war-front-label { fill: #ffb4a8; font-size: 9px; letter-spacing: 1px; paint-order: stroke; stroke: #10232c; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+    .world-map.era-precolonial { background: #1b302b; }
+    .world-map.era-precolonial .world-country { fill: #304a3e; stroke: #9d9b70; }
+    .world-map.era-precolonial .world-country.is-playable { fill: #617a56; }
+    .world-map.era-precolonial .world-country.faction-west-african { fill: #aa8850; }
+    .world-map.era-precolonial .world-country.faction-east-asian { fill: #a85346; }
+    .world-map.era-precolonial .world-country.faction-islamic { fill: #447c70; }
+    .world-map.era-precolonial .world-country.faction-european { fill: #667ca0; }
+    .world-map.era-precolonial .world-country.faction-american { fill: #916d91; }
+    .world-map.era-ww1 { background: #192a35; }
+    .world-map.era-ww1 .world-country { fill: #354851; stroke: #91a0a0; }
+    .world-map.era-ww1 .world-country.is-playable { fill: #496d70; }
+    .world-map.era-ww1 .world-country.faction-entente { fill: #557a9e; }
+    .world-map.era-ww1 .world-country.faction-central { fill: #9a5855; }
+    .world-map.era-ww1 .world-country.faction-neutral { fill: #71816f; }
+    .world-map.era-ww2 { background: #2c3029; }
+    .world-map.era-ww2 .world-country { fill: #39443b; stroke: #9ca18a; }
+    .world-map.era-ww2 .world-country.is-playable { fill: #667a57; }
+    .world-map.era-ww2 .world-country.faction-allies { fill: #557b91; }
+    .world-map.era-ww2 .world-country.faction-axis { fill: #9c554d; }
+    .world-map.era-ww2 .world-country.faction-neutral { fill: #7a806c; }
+    .world-map.era-modern { background: #10232c; }
+    .world-map.era-modern .world-country.faction-americas { fill: #597b83; }
+    .world-map.era-modern .world-country.faction-europe { fill: #7b718b; }
+    .world-map.era-modern .world-country.faction-africa { fill: #947b58; }
+    .world-map.era-modern .world-country.faction-asia { fill: #53775d; }
+    .world-map.era-modern .world-country.faction-middle-east { fill: #9a6551; }
+    .world-map.era-modern .world-country.faction-oceania { fill: #577d91; }
+    .world-map.era-precolonial .world-country.is-player,
+    .world-map.era-ww1 .world-country.is-player,
+    .world-map.era-ww2 .world-country.is-player,
+    .world-map.era-modern .world-country.is-player { fill: #d3a857; stroke: #fff0c4; stroke-width: 1.1; }
+    .world-map.era-precolonial .world-country.is-inspected:not(.is-player),
+    .world-map.era-ww1 .world-country.is-inspected:not(.is-player),
+    .world-map.era-ww2 .world-country.is-inspected:not(.is-player),
+    .world-map.era-modern .world-country.is-inspected:not(.is-player) { fill: #738c76; stroke: #fff0c4; stroke-width: 1.2; }
     .roster-details { margin-top: 12px; border: 1px solid #2e4048; border-radius: 3px; background: #121e27; }
     .roster-details summary { padding: 11px 13px; color: #c6cfcb; font-size: 11px; cursor: pointer; }
     .roster-details .world-board { padding: 0 10px 10px; }
@@ -441,6 +482,22 @@
     .economy-queue li { display: flex; justify-content: space-between; gap: 6px; padding: 6px 7px; background: #111c25; color: #c3cbc8; font-size: 9px; }
     .economy-empty { color: #7e8d93; font-size: 9px; }
     .economy-note { margin: 8px 0 0; color: #74838a; font-size: 9px; line-height: 1.4; }
+    .regional-panel, .diplomacy-panel { margin-top: 14px; padding-top: 11px; border-top: 1px solid #35444d; }
+    .regional-panel h3, .diplomacy-panel h3 { margin: 0; color: #e9e3d7; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 400; }
+    .region-mode-note, .war-note { margin: 6px 0 9px; color: #849198; font-size: 9px; line-height: 1.4; }
+    .region-selection { display: grid; gap: 5px; margin-bottom: 9px; }
+    .region-select-button { display: flex; justify-content: space-between; gap: 7px; width: 100%; padding: 7px 8px; border: 1px solid #354751; border-radius: 2px; background: #111c25; color: #bdc7c5; font-size: 9px; text-align: left; cursor: pointer; }
+    .region-select-button[aria-pressed="true"] { border-color: var(--gold); background: #342f25; color: #f0cc88; }
+    .region-select-button:disabled { opacity: .55; cursor: default; }
+    .region-select-button span:last-child { color: #aeb8b7; }
+    .region-build-target, .war-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+    .region-build-target select, .war-controls select { min-width: 0; padding: 6px 7px; border: 1px solid #40505a; border-radius: 2px; background: #121e27; color: #e8e4d9; font-size: 9px; }
+    .region-build-target button, .war-controls button { padding: 6px 8px; border: 1px solid #887349; border-radius: 2px; background: #302b22; color: #f0cc88; font-size: 9px; cursor: pointer; }
+    .region-build-target button:disabled, .war-controls button:disabled { opacity: .45; cursor: not-allowed; }
+    .war-controls button { border-color: #814c4b; background: #342424; color: #efaaa2; }
+    .war-list { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .war-list li { padding: 6px 7px; border-left: 2px solid #a24e49; background: #241f21; color: #e0beb8; font-size: 9px; }
+    .war-empty { color: #7e8d93; font-size: 9px; }
     .event-panel { flex: 0 0 82px; min-height: 0; margin: 0; padding: 7px 12px; overflow: auto; border-radius: 0; border-right: 0; border-bottom: 0; border-left: 0; }
     .event-panel .section-heading { margin: 0; }
     .event-panel h2 { font-size: 15px; }
@@ -559,7 +616,7 @@
         <div class="map-tools">
           <div class="map-legend">
             <span class="legend-item"><span class="legend-swatch player"></span>Your nation</span>
-            <span class="legend-item"><span class="legend-swatch"></span>Playable nation</span>
+            <span id="era-faction-legend" aria-label="Era map legend"></span>
           </div>
           <div class="zoom-controls" role="group" aria-label="Map zoom controls">
             <button id="map-zoom-out" type="button" aria-label="Zoom out">−</button>
@@ -578,6 +635,7 @@
             </g>
             <path class="map-equator" d="M0 260H1100" aria-hidden="true"></path>
             <g id="world-countries"></g>
+            <g id="map-routes" aria-hidden="true"></g>
             <g aria-hidden="true">
               <text class="map-label" x="195" y="185">North America</text>
               <text class="map-label" x="325" y="390">South America</text>
@@ -592,7 +650,7 @@
           <summary id="roster-summary">Campaign nation roster</summary>
           <div class="world-board" id="world-board" aria-label="Nation roster"></div>
         </details>
-        <p class="map-note">Drag to pan · Scroll or use the controls to zoom. Borders show present-day countries in every era. Natural Earth map data is public domain.</p>
+        <p class="map-note" id="map-note">Drag to pan · Scroll or use the controls to zoom. Natural Earth country outlines are a modern reference; era colors and routes are schematic.</p>
       </section>
 
       <aside class="panel intel-panel" aria-live="polite">
@@ -603,6 +661,19 @@
         <div class="intel-fact"><span>Campaign nation</span><strong id="player-nation"></strong></div>
         <div class="intel-fact"><span>Era</span><strong id="intel-era"></strong></div>
         <div class="intel-fact"><span>Campaign date</span><strong id="intel-date"></strong></div>
+        <section class="regional-panel" aria-labelledby="regional-heading">
+          <h3 id="regional-heading">National regions</h3>
+          <p class="region-mode-note" id="region-mode-note">Select your nation on the map to manage its regional projects.</p>
+          <div class="region-selection" id="region-selection" role="group" aria-label="Build regions"></div>
+          <div class="region-build-target">
+            <select id="regional-building-type" aria-label="Building type">
+              <option value="civilian">Civilian factory · 900</option>
+              <option value="military">Military factory · 1,200</option>
+              <option value="infrastructure">Infrastructure · 650</option>
+            </select>
+            <button id="build-in-region" type="button">Start build</button>
+          </div>
+        </section>
         <section class="economy-panel" aria-labelledby="economy-heading">
           <div class="economy-heading">
             <h3 id="economy-heading">National economy</h3>
@@ -625,14 +696,18 @@
               <option value="0.2">Emergency · 20%</option>
             </select>
           </label>
-          <div class="building-buttons" aria-label="Construction projects">
-            <button class="building-button" type="button" data-building="civilian">Build civilian factory · 900</button>
-            <button class="building-button" type="button" data-building="military">Build military factory · 1,200</button>
-            <button class="building-button" type="button" data-building="infrastructure">Build infrastructure · 650</button>
-          </div>
           <h4 class="queue-heading">Construction queue</h4>
           <ol class="economy-queue" id="economy-queue" aria-live="polite"></ol>
           <p class="economy-note">Values are abstract gameplay estimates, not historical statistics. Construction advances one day at a time.</p>
+        </section>
+        <section class="diplomacy-panel" aria-labelledby="diplomacy-heading">
+          <h3 id="diplomacy-heading">Diplomacy &amp; war</h3>
+          <p class="war-note">Choose another playable nation to declare war. Declarations have upkeep; combat and territory changes are not implemented.</p>
+          <div class="war-controls">
+            <select id="war-target" aria-label="Choose a country to declare war on"></select>
+            <button id="declare-war" type="button">Declare war</button>
+          </div>
+          <ul class="war-list" id="war-list" aria-live="polite"></ul>
         </section>
       </aside>
     </div>
@@ -694,6 +769,70 @@
       modern: modernNations
     };
 
+    const mapScenarios = {
+      precolonial: {
+        title: "Realms & trade routes",
+        note: "1444 strategic map · colored realms and trade routes are original schematic overlays on modern country outlines.",
+        legend: [
+          ["West African realms", "#aa8850"], ["East Asian courts", "#a85346"],
+          ["Islamic realms", "#447c70"], ["European kingdoms", "#667ca0"], ["American states", "#916d91"]
+        ],
+        factions: {
+          "west-african": ["Mali Empire", "Songhai Empire"],
+          "east-asian": ["Ming China", "Ashikaga Shogunate"],
+          islamic: ["Delhi Sultanate", "Vijayanagara Empire", "Khmer Empire", "Majapahit", "Ottoman Empire", "Mamluk Sultanate"],
+          european: ["Kingdom of France", "Kingdom of England", "Castile"],
+          american: ["Aztec Triple Alliance", "Inca Empire", "Haudenosaunee Confederacy"]
+        },
+        routes: [
+          { d: "M445 226 Q490 205 528 196 T614 187 T694 174 T778 164 T841 149", label: "TRANS-SAHARAN & SILK ROADS", x: 624, y: 180 }
+        ]
+      },
+      ww1: {
+        title: "Great War alliances",
+        note: "1914 strategic map · alliance colors and the Western Front are schematic; country outlines are modern reference borders.",
+        legend: [["Entente", "#557a9e"], ["Central Powers", "#9a5855"], ["Neutral", "#71816f"]],
+        factions: {
+          entente: ["British Empire", "France", "Russian Empire", "Serbia", "Montenegro", "Belgium", "Japan"],
+          central: ["Austria-Hungary", "German Empire", "Ottoman Empire", "Bulgaria"],
+          neutral: ["Netherlands", "Portugal", "Spain", "Sweden", "United States", "China", "Brazil", "Mexico", "Persia", "Ethiopia", "Greece", "Italy", "Romania"]
+        },
+        routes: [
+          { d: "M498 144 L512 147 L520 149 L528 154 L538 152 L548 158 L562 157 L574 164 L590 163", label: "WESTERN FRONT · 1914", x: 515, y: 139 }
+        ]
+      },
+      ww2: {
+        title: "World War II theaters",
+        note: "1936 strategic map · alliance colors and theater lines are schematic; country outlines are modern reference borders.",
+        legend: [["Allied roster", "#557b91"], ["Axis roster", "#9c554d"], ["Neutral roster", "#7a806c"]],
+        factions: {
+          allies: ["United Kingdom", "France", "Soviet Union", "United States", "China", "Canada", "Australia", "New Zealand", "Brazil", "Poland", "Belgium", "Netherlands", "Norway", "Greece", "Yugoslavia", "Czechoslovakia"],
+          axis: ["Germany", "Italy", "Japan", "Hungary", "Romania"],
+          neutral: ["Finland", "Mexico", "Spain", "Sweden", "Turkey"]
+        },
+        routes: [
+          { d: "M500 144 Q526 147 550 157 T588 164 T617 177 T649 193 T685 203", label: "EUROPEAN THEATER", x: 564, y: 146 },
+          { d: "M913 202 Q954 209 989 215 T1021 229", label: "PACIFIC THEATER", x: 953, y: 198 }
+        ]
+      },
+      modern: {
+        title: "Modern world",
+        note: "2026 strategic map · current country outlines and regional colors; this view does not claim historical borders.",
+        legend: [["Americas", "#597b83"], ["Europe", "#7b718b"], ["Africa", "#947b58"], ["Asia", "#53775d"], ["Oceania", "#577d91"]],
+        factions: {},
+        routes: [
+          { d: "M308 151 Q413 138 520 161 T722 179", label: "NORTH ATLANTIC CORRIDOR", x: 482, y: 140 },
+          { d: "M739 197 Q842 213 931 232 T1011 233", label: "INDO-PACIFIC CORRIDOR", x: 862, y: 206 }
+        ]
+      }
+    };
+    const regionNamesByEra = {
+      precolonial: ["Royal capital", "Trade crossroads", "Frontier lands"],
+      ww1: ["Capital district", "Industrial heartland", "Frontier"],
+      ww2: ["Capital district", "Industrial heartland", "Frontier"],
+      modern: ["Capital region", "Economic corridor", "Rural region"]
+    };
+
     const eraById = Object.fromEntries(eras.map((era) => [era.id, era]));
     let activeEra = "ww2";
     let activeNation = null;
@@ -708,10 +847,14 @@
     let inspectedRegion = null;
     let inspectedNationPlayable = true;
     let economyState = null;
+    let inspectedMapName = null;
+    let selectedBuildRegion = 0;
+    let activeWars = [];
     let mapZoom = 1;
     let mapCenter = { x: 550, y: 260 };
     let mapDrag = null;
     let suppressMapClick = false;
+    const mapCountryByNationCache = new Map();
     const regionOrder = ["Americas", "Europe", "Africa", "Middle East", "Asia", "Oceania"];
     const buildingTypes = {
       civilian: { label: "Civilian factory", cost: 900, days: 75, level: "civilianIndustry" },
@@ -873,9 +1016,27 @@
     }
 
     function renderCampaignMap() {
-      document.getElementById("map-era").textContent = `${campaignEra.date} · ${campaignEra.name}`;
+      const scenario = mapScenarios[campaignEra.id];
+      const worldMap = document.getElementById("world-map");
+      worldMap.setAttribute("class", `world-map era-${campaignEra.id}`);
+      document.getElementById("map-era").textContent = `${campaignEra.date} · ${scenario.title}`;
       document.getElementById("map-count").textContent = `${visibleMapCountries().length} map areas`;
+      document.getElementById("map-note").textContent = `${scenario.note} Drag to pan · scroll or use controls to zoom.`;
+      const legend = document.getElementById("era-faction-legend");
+      legend.replaceChildren();
+      scenario.legend.forEach(([label, color]) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = "legend-swatch";
+        swatch.style.backgroundColor = color;
+        const name = document.createElement("span");
+        name.textContent = label;
+        item.append(swatch, name);
+        legend.append(item);
+      });
       renderWorldMap();
+      renderEraMapOverlay();
       renderNationRoster();
       updateMapZoom();
     }
@@ -892,6 +1053,10 @@
       document.getElementById("intel-era").textContent = campaignEra.name;
     }
 
+    function regionalProjects() {
+      return regionNamesByEra[campaignEra.id];
+    }
+
     function createCampaignEconomy(nation) {
       let seed = 2166136261;
       for (const character of nation) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619) >>> 0;
@@ -903,6 +1068,12 @@
         militaryIndustry: 1 + (seed >>> 15) % 5,
         infrastructure: 1 + (seed >>> 20) % 5,
         stability: 55 + (seed >>> 24) % 36,
+        regions: regionNamesByEra[activeEra].map((name, index) => ({
+          name,
+          civilianIndustry: 0,
+          militaryIndustry: 0,
+          infrastructure: index === 0 ? 1 : 0
+        })),
         queue: []
       };
     }
@@ -910,7 +1081,7 @@
     function calculateDailyBalance() {
       const taxIncome = Math.round(economyState.populationIndex * economyState.taxRate * 3);
       const industryIncome = economyState.civilianIndustry * 5 + economyState.infrastructure * 2;
-      const upkeep = Math.round(economyState.militaryIndustry * 3 + economyState.infrastructure * 0.75);
+      const upkeep = Math.round(economyState.militaryIndustry * 3 + economyState.infrastructure * 0.75 + activeWars.length * 8);
       return { net: taxIncome + industryIncome - upkeep };
     }
 
@@ -929,11 +1100,6 @@
       document.getElementById("econ-stability").textContent = `${economyState.stability}%`;
       document.getElementById("tax-rate").value = String(economyState.taxRate);
 
-      document.querySelectorAll(".building-button").forEach((button) => {
-        const building = buildingTypes[button.dataset.building];
-        button.disabled = economyState.queue.length >= 5 || economyState.treasury < building.cost;
-      });
-
       const queue = document.getElementById("economy-queue");
       queue.replaceChildren();
       if (!economyState.queue.length) {
@@ -947,16 +1113,61 @@
         const item = document.createElement("li");
         const label = document.createElement("span");
         const remaining = document.createElement("span");
-        label.textContent = `${index === 0 ? "Building: " : "Queued: "}${buildingTypes[project.type].label}`;
+        const region = economyState.regions[project.regionIndex];
+        label.textContent = `${index === 0 ? "Building: " : "Queued: "}${buildingTypes[project.type].label} · ${region.name}`;
         remaining.textContent = `${project.daysRemaining} days`;
         item.append(label, remaining);
         queue.append(item);
       });
     }
 
-    function queueBuilding(type) {
+    function isPlayerRegionSelected() {
+      if (!inspectedMapName) return false;
+      return mapNationCandidates(inspectedMapName)
+        .map(normalizeMapName)
+        .includes(normalizeMapName(campaignNation));
+    }
+
+    function renderNationalRegions() {
+      const selection = document.getElementById("region-selection");
+      const note = document.getElementById("region-mode-note");
+      const allowed = isPlayerRegionSelected();
+      const regionName = inspectedMapName || "No player region selected";
+      note.textContent = allowed
+        ? `${campaignNation} · ${regionName}. Choose a strategic subregion for construction; these slots are schematic, not historic provinces.`
+        : `Select ${campaignNation}'s highlighted territory on the map to build in its regions.`;
+      selection.replaceChildren();
+      economyState.regions.forEach((region, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "region-select-button";
+        button.disabled = !allowed;
+        button.setAttribute("aria-pressed", String(index === selectedBuildRegion));
+        const label = document.createElement("span");
+        label.textContent = region.name;
+        const levels = document.createElement("span");
+        levels.textContent = `C ${region.civilianIndustry} · M ${region.militaryIndustry} · I ${region.infrastructure}`;
+        button.append(label, levels);
+        button.addEventListener("click", () => {
+          selectedBuildRegion = index;
+          renderNationalRegions();
+        });
+        selection.append(button);
+      });
+      const type = document.getElementById("regional-building-type").value;
+      const building = buildingTypes[type];
+      document.getElementById("build-in-region").disabled = !allowed
+        || economyState.queue.length >= 5
+        || economyState.treasury < building.cost;
+    }
+
+    function queueBuilding(type, regionIndex = selectedBuildRegion) {
       const building = buildingTypes[type];
       if (!economyState || !building) return;
+      if (!isPlayerRegionSelected()) {
+        showToast(`Select ${campaignNation}'s territory before building.`);
+        return;
+      }
       if (economyState.queue.length >= 5) {
         showToast("Construction queue is full. Complete a project before adding another.");
         return;
@@ -965,10 +1176,13 @@
         showToast(`Not enough funds for a ${building.label.toLowerCase()}.`);
         return;
       }
+      const region = economyState.regions[regionIndex];
+      if (!region) return;
       economyState.treasury -= building.cost;
-      economyState.queue.push({ type, daysRemaining: building.days });
-      appendCampaignEvent(`${building.label} project funded.`);
+      economyState.queue.push({ type, regionIndex, daysRemaining: building.days });
+      appendCampaignEvent(`${building.label} project funded in ${region.name}, ${inspectedMapName}.`);
       renderCampaignEconomy();
+      renderNationalRegions();
     }
 
     function advanceCampaignEconomyDay() {
@@ -979,11 +1193,17 @@
         if (project.daysRemaining <= 0) {
           const building = buildingTypes[project.type];
           economyState[building.level] += 1;
+          economyState.regions[project.regionIndex][project.type === "civilian"
+            ? "civilianIndustry"
+            : project.type === "military" ? "militaryIndustry" : "infrastructure"] += 1;
           economyState.queue.shift();
-          appendCampaignEvent(`${building.label} completed.`);
+          appendCampaignEvent(`${building.label} completed in ${economyState.regions[project.regionIndex].name}.`);
         }
       }
+      activeWars.forEach((war) => { war.daysAtWar += 1; });
       renderCampaignEconomy();
+      renderNationalRegions();
+      renderWarPanel();
     }
 
     function updateMapZoom() {
@@ -992,6 +1212,59 @@
       const x = Math.max(0, Math.min(1100 - width, mapCenter.x - width / 2));
       const y = Math.max(0, Math.min(520 - height, mapCenter.y - height / 2));
       document.getElementById("world-map").setAttribute("viewBox", `${x} ${y} ${width} ${height}`);
+    }
+
+    function factionForMapCountry(country, playableNation) {
+      if (campaignEra.id === "modern") {
+        return `faction-${normalizeMapName(mapRegionName(country.continent))}`;
+      }
+      if (!playableNation) return "";
+      const factions = mapScenarios[campaignEra.id].factions;
+      const faction = Object.entries(factions).find(([, members]) => members.includes(playableNation[0]));
+      return faction ? `faction-${faction[0]}` : "";
+    }
+
+    function renderEraMapOverlay() {
+      const layer = document.getElementById("map-routes");
+      layer.replaceChildren();
+      const namespace = "http://www.w3.org/2000/svg";
+      const scenario = mapScenarios[campaignEra.id];
+      scenario.routes.forEach((route) => {
+        const path = document.createElementNS(namespace, "path");
+        path.setAttribute("class", "map-route");
+        path.setAttribute("d", route.d);
+        const label = document.createElementNS(namespace, "text");
+        label.setAttribute("class", "map-route-label");
+        label.setAttribute("x", String(route.x));
+        label.setAttribute("y", String(route.y));
+        label.textContent = route.label;
+        layer.append(path, label);
+      });
+      activeWars.forEach((war) => {
+        const playerPath = [...document.querySelectorAll(".world-country")]
+          .find((path) => mapNationCandidates(path.dataset.mapName).map(normalizeMapName).includes(normalizeMapName(campaignNation)));
+        const targetCountry = findMapCountryForNation(war.target);
+        const targetPath = targetCountry && [...document.querySelectorAll(".world-country")]
+          .find((path) => path.dataset.mapName === targetCountry.name);
+        if (!playerPath || !targetPath) return;
+        const playerBounds = playerPath.getBBox();
+        const targetBounds = targetPath.getBBox();
+        const fromX = playerBounds.x + playerBounds.width / 2;
+        const fromY = playerBounds.y + playerBounds.height / 2;
+        const toX = targetBounds.x + targetBounds.width / 2;
+        const toY = targetBounds.y + targetBounds.height / 2;
+        const curveY = Math.min(fromY, toY) - Math.max(14, Math.abs(toX - fromX) * 0.08);
+        const front = document.createElementNS(namespace, "path");
+        front.setAttribute("class", "war-front-route");
+        front.setAttribute("d", `M${fromX} ${fromY} Q${(fromX + toX) / 2} ${curveY} ${toX} ${toY}`);
+        const label = document.createElementNS(namespace, "text");
+        label.setAttribute("class", "war-front-label");
+        label.setAttribute("x", String((fromX + toX) / 2));
+        label.setAttribute("y", String(curveY - 4));
+        label.setAttribute("text-anchor", "middle");
+        label.textContent = `WAR · ${war.target}`;
+        layer.append(front, label);
+      });
     }
 
     function visibleMapCountries() {
@@ -1005,6 +1278,8 @@
       renderCampaignMap();
       renderCampaignIntel();
       renderCampaignEconomy();
+      renderNationalRegions();
+      renderWarPanel();
     }
 
     function advanceCampaignDay(manual) {
@@ -1046,9 +1321,90 @@
       return continent;
     }
 
+    function findMapCountryForNation(nationName) {
+      const key = `${campaignEra.id}:${nationName}`;
+      if (!mapCountryByNationCache.has(key)) {
+        mapCountryByNationCache.set(key, visibleMapCountries()
+          .find((country) => findPlayableMapNation(country.name)?.[0] === nationName) || null);
+      }
+      return mapCountryByNationCache.get(key);
+    }
+
+    function renderWarPanel() {
+      const select = document.getElementById("war-target");
+      const previousTarget = select.value;
+      const targetListKey = `${campaignEra.id}:${campaignNation}`;
+      if (select.dataset.targetList !== targetListKey) {
+        const options = nationsByEra[campaignEra.id]
+          .map(([name, region]) => ({ name, region }))
+          .filter(({ name }) => name !== campaignNation && findMapCountryForNation(name));
+        select.replaceChildren();
+        options.forEach(({ name, region }) => {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = `${name} · ${region}`;
+          select.append(option);
+        });
+        select.dataset.targetList = targetListKey;
+        if (options.some(({ name }) => name === previousTarget)) {
+          select.value = previousTarget;
+        } else if (options.length) {
+          select.value = options[0].name;
+        }
+      }
+
+      const target = select.value;
+      const alreadyAtWar = activeWars.some((war) => war.target === target);
+      document.getElementById("declare-war").disabled = !target
+        || alreadyAtWar
+        || activeWars.length >= 3
+        || economyState.treasury < 250
+        || economyState.militaryIndustry < 1;
+      const warList = document.getElementById("war-list");
+      warList.replaceChildren();
+      if (!activeWars.length) {
+        const empty = document.createElement("li");
+        empty.className = "war-empty";
+        empty.textContent = "No active wars";
+        warList.append(empty);
+      } else {
+        activeWars.forEach((war) => {
+          const item = document.createElement("li");
+          item.textContent = `${campaignNation} vs. ${war.target} · ${war.daysAtWar} days · 8 cr/day upkeep`;
+          warList.append(item);
+        });
+      }
+    }
+
+    function declareWar() {
+      const target = document.getElementById("war-target").value;
+      if (!target || activeWars.some((war) => war.target === target)) return;
+      if (activeWars.length >= 3) {
+        showToast("Your government can sustain at most three active wars.");
+        return;
+      }
+      if (economyState.treasury < 250) {
+        showToast("Not enough funds to mobilize. A declaration costs 250 cr.");
+        return;
+      }
+      if (economyState.militaryIndustry < 1) {
+        showToast("You need at least one military industry level to mobilize.");
+        return;
+      }
+      economyState.treasury -= 250;
+      economyState.stability = Math.max(0, economyState.stability - 3);
+      activeWars.push({ target, daysAtWar: 0 });
+      appendCampaignEvent(`Declared war on ${target}. Combat and territorial changes are not simulated.`);
+      renderCampaignMap();
+      renderCampaignEconomy();
+      renderNationalRegions();
+      renderWarPanel();
+    }
+
     function inspectMapCountry(country) {
       const path = [...document.querySelectorAll(".world-country")].find((item) => item.dataset.mapName === country.name);
       if (path) centerMapOnPath(path);
+      inspectedMapName = country.name;
       const playableNation = findPlayableMapNation(country.name);
       if (playableNation) {
         inspectedNation = playableNation[0];
@@ -1061,6 +1417,7 @@
       }
       renderCampaignMap();
       renderCampaignIntel();
+      renderNationalRegions();
     }
 
     function centerMapOnPath(path) {
@@ -1070,10 +1427,7 @@
     }
 
     function centerMapOnNation(nationName) {
-      const country = visibleMapCountries().find((feature) => {
-        const playableNation = findPlayableMapNation(feature.name);
-        return playableNation && playableNation[0] === nationName;
-      });
+      const country = findMapCountryForNation(nationName);
       if (!country) return;
       const path = [...document.querySelectorAll(".world-country")].find((item) => item.dataset.mapName === country.name);
       if (path) centerMapOnPath(path);
@@ -1089,9 +1443,13 @@
         const isPlayer = playableNation && playableNation[0] === campaignNation;
         const isInspected = (playableNation && playableNation[0] === inspectedNation) || country.name === inspectedNation;
         const classes = ["world-country"];
+        const faction = factionForMapCountry(country, playableNation);
         if (playableNation) classes.push("is-playable");
+        if (faction) classes.push(faction);
         if (isPlayer) classes.push("is-player");
         if (isInspected) classes.push("is-inspected");
+        if (!isPlayer && activeWars.some((war) => mapNationCandidates(country.name)
+          .map(normalizeMapName).includes(normalizeMapName(war.target)))) classes.push("is-at-war");
         path.setAttribute("class", classes.join(" "));
         path.setAttribute("d", country.d);
         path.dataset.mapName = country.name;
@@ -1144,8 +1502,10 @@
             inspectedNation = name;
             inspectedRegion = regionalNations.find(([nationName]) => nationName === name)[1];
             inspectedNationPlayable = true;
+            inspectedMapName = findMapCountryForNation(name)?.name || null;
             renderCampaignMap();
             renderCampaignIntel();
+            renderNationalRegions();
             centerMapOnNation(name);
           });
           nationContainer.append(button);
@@ -1164,8 +1524,11 @@
       campaignEra = eraById[activeEra];
       campaignNation = activeNation;
       economyState = createCampaignEconomy(campaignNation);
+      activeWars = [];
+      selectedBuildRegion = 0;
       inspectedNation = activeNation;
       inspectedRegion = nationsByEra[activeEra].find(([name]) => name === activeNation)[1];
+      inspectedMapName = findMapCountryForNation(campaignNation)?.name || null;
       inspectedNationPlayable = true;
       campaignDate = new Date(Date.UTC(Number(campaignEra.date), 0, 1));
       campaignPaused = true;
@@ -1205,6 +1568,12 @@
       restartCampaignTimer();
     });
     document.getElementById("advance-day").addEventListener("click", () => advanceCampaignDay(true));
+    document.getElementById("build-in-region").addEventListener("click", () => {
+      queueBuilding(document.getElementById("regional-building-type").value);
+    });
+    document.getElementById("regional-building-type").addEventListener("change", renderNationalRegions);
+    document.getElementById("war-target").addEventListener("change", renderWarPanel);
+    document.getElementById("declare-war").addEventListener("click", declareWar);
     document.getElementById("tax-rate").addEventListener("change", (event) => {
       if (!economyState) return;
       const newTaxRate = Number(event.currentTarget.value);

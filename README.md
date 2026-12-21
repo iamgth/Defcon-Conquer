@@ -30,12 +30,21 @@ Choose an era, search/filter its nation roster, and select a starting nation.
 The modern roster includes all 195 UN member and observer states; earlier eras
 have a curated starter roster.
 
-Launching a campaign opens a full-screen, pannable and zoomable world map with
-country inspection, a campaign clock, and a campaign log. Manage an abstract
-treasury with tax policies and construction projects for civilian industry,
-military industry, and infrastructure. Economy values are generated for
-gameplay and are not historical statistics. Borders use present-day countries
-in every era; province maps, warfare, and diplomacy are not implemented yet.
+Launching a campaign opens a full-screen, pannable and zoomable strategy map
+with an era-specific palette, strategic routes, country inspection, a campaign
+clock, and a campaign log. The pre-colonial, World War I, World War II, and
+modern views have distinct thematic overlays; map colors and routes are
+original schematic designs on present-day country outlines, not accurate
+historical borders.
+
+Manage an abstract treasury with tax policies and regional construction
+projects for civilian industry, military industry, and infrastructure. Choose
+between three strategic development regions for your country; these are
+gameplay slots, not historic province boundaries. Declare war on another
+playable nation to pay a mobilization cost and daily upkeep. War declarations
+are recorded and shown on the map, but battles, territory changes, and peace
+negotiations are not implemented. Economy values are generated for gameplay
+and are not historical statistics.
 
 Map boundaries are from [Natural Earth](https://www.naturalearthdata.com/),
 public-domain data. Open `index.html` directly; no server or build step is
