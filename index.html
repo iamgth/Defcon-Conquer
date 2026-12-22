@@ -67,7 +67,13 @@
     }
 
     .brand-mark span { transform: rotate(-45deg); }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
     .topbar-note { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .update-status { color: #aab5b6; font-size: 10px; }
+    .update-button, .update-link { padding: 7px 10px; border: 1px solid #40505a; border-radius: 3px; background: #1a2832; color: #d7d4ca; font-size: 10px; text-decoration: none; cursor: pointer; }
+    .update-button:hover:not(:disabled), .update-link:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .update-button:disabled { opacity: .6; cursor: wait; }
+    .update-link[hidden] { display: none; }
 
     main {
       width: min(1120px, 90vw);
@@ -268,6 +274,7 @@
     .footnote { margin: 19px 0 0; color: #74838a; font-size: 11px; line-height: 1.5; }
     .toast { position: fixed; right: 24px; bottom: 24px; z-index: 2; max-width: min(380px, calc(100vw - 48px)); padding: 13px 16px; border: 1px solid #5b614f; border-radius: 3px; background: #202b2c; color: #e9e3d7; box-shadow: 0 12px 35px #0006; font-size: 13px; }
     .toast[hidden] { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     .campaign-screen { margin-top: 40px; }
     .campaign-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
@@ -301,6 +308,10 @@
     #era-faction-legend { display: contents; }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .legend-swatch { width: 9px; height: 9px; display: inline-block; border: 1px solid #d5e0dc; border-radius: 2px; background: #496d70; }
+    .map-view-controls { display: flex; align-items: center; gap: 6px; }
+    .map-view-select, .map-expand-button { min-height: 28px; padding: 5px 8px; border: 1px solid #40505a; border-radius: 3px; background: #1a2832; color: #d7d4ca; font-size: 10px; }
+    .map-expand-button { cursor: pointer; }
+    .map-expand-button:hover, .map-expand-button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-bright); }
     .legend-swatch.player { border-color: #fff0c4; background: #d3a857; }
     .zoom-controls { display: flex; gap: 5px; }
     .zoom-controls button { min-width: 32px; padding: 5px 8px; border: 1px solid #40505a; border-radius: 3px; background: #1a2832; color: #d7d4ca; font-size: 11px; cursor: pointer; }
@@ -314,6 +325,13 @@
     .world-country.is-player { fill: #d3a857; stroke: #fff0c4; stroke-width: 1.1; }
     .world-country.is-inspected:not(.is-player) { fill: #738c76; stroke: #fff0c4; stroke-width: 1.2; }
     .world-country.is-at-war:not(.is-player):not(.is-inspected) { fill: #87494b; stroke: #e8a1a0; }
+    .world-map.mode-economy .world-country.mode-economy-tier-1 { fill: #573f3e; }
+    .world-map.mode-economy .world-country.mode-economy-tier-2 { fill: #795044; }
+    .world-map.mode-economy .world-country.mode-economy-tier-3 { fill: #a27649; }
+    .world-map.mode-economy .world-country.mode-economy-tier-4 { fill: #b6a45c; }
+    .world-map.mode-economy .world-country.mode-economy-tier-5 { fill: #8eaa6a; }
+    .world-map.mode-military .world-country { fill: #34434c; }
+    .world-map.mode-military .world-country.is-playable:not(.is-player):not(.is-at-war) { fill: #53636b; }
     .world-country:hover { fill: #a2b6a2; }
     .world-country.is-player:hover { fill: #f0cc88; }
     .world-country:focus { outline: none; stroke: #fff; stroke-width: 1.6; }
@@ -418,7 +436,10 @@
 
     @media (max-width: 470px) {
       .topbar { height: 58px; padding: 0 5vw; }
-      .topbar-note { font-size: 9px; }
+      .topbar-note { display: none; }
+      .topbar { padding-right: 5vw; }
+      .topbar-actions { gap: 5px; }
+      .update-status { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       main { width: 90vw; }
       .country-panel { padding: 17px; }
       .country-list { grid-template-columns: 1fr; }
@@ -445,6 +466,8 @@
 
     .campaign-screen[hidden] { display: none; }
     .campaign-heading { flex: 0 0 auto; align-items: center; margin: 0; padding: 7px 14px; border-bottom: 1px solid #293943; background: #121d26; }
+    .campaign-heading-actions { display: flex; align-items: center; gap: 8px; }
+    .campaign-heading .update-status { max-width: 250px; text-align: right; }
     .campaign-heading .eyebrow { margin: 0 0 3px; font-size: 8px; }
     .campaign-heading h1 { font-size: 21px; }
     .campaign-heading .intro { display: none; }
@@ -453,6 +476,10 @@
     .clock-date { font-size: 16px; }
     .time-button, .speed-button, .campaign-controls .back-button { padding: 7px 10px; font-size: 11px; }
     .campaign-layout { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(275px, 320px); gap: 0; overflow: hidden; }
+    .campaign-screen.map-fullscreen .campaign-layout { grid-template-columns: minmax(0, 1fr); }
+    .campaign-screen.map-fullscreen .intel-panel, .campaign-screen.map-fullscreen .event-panel { display: none; }
+    .campaign-screen.map-fullscreen .map-panel { padding: 12px 18px; }
+    .campaign-screen.map-fullscreen .map-panel .world-map-scroll { border-color: #40545d; }
     .map-panel { display: flex; min-height: 0; flex-direction: column; padding: 9px; overflow: hidden; border-radius: 0; }
     .map-header { flex: 0 0 auto; justify-content: flex-start; margin-bottom: 6px; }
     .map-tools { flex: 0 0 auto; margin-bottom: 6px; }
@@ -471,6 +498,10 @@
     .economy-stat { min-width: 0; padding: 7px 8px; border: 1px solid #2d3d46; background: #111c25; }
     .economy-stat span { display: block; color: #8e9ba0; font-size: 9px; }
     .economy-stat strong { display: block; margin-top: 3px; overflow: hidden; color: #e6dfd1; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .economy-resources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+    .economy-resource { padding: 6px 7px; border: 1px solid #2d3d46; background: #111c25; }
+    .economy-resource span { display: block; color: #8e9ba0; font-size: 8px; }
+    .economy-resource strong { display: block; margin-top: 3px; color: #e6dfd1; font-size: 10px; }
     .economy-policy { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; color: #a7b1b2; font-size: 10px; }
     .economy-policy select { padding: 5px 7px; border: 1px solid #40505a; border-radius: 2px; background: #121e27; color: #e8e4d9; }
     .building-buttons { display: grid; gap: 5px; }
@@ -486,10 +517,11 @@
     .regional-panel h3, .diplomacy-panel h3 { margin: 0; color: #e9e3d7; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 400; }
     .region-mode-note, .war-note { margin: 6px 0 9px; color: #849198; font-size: 9px; line-height: 1.4; }
     .region-selection { display: grid; gap: 5px; margin-bottom: 9px; }
-    .region-select-button { display: flex; justify-content: space-between; gap: 7px; width: 100%; padding: 7px 8px; border: 1px solid #354751; border-radius: 2px; background: #111c25; color: #bdc7c5; font-size: 9px; text-align: left; cursor: pointer; }
+    .region-select-button { display: grid; gap: 4px; width: 100%; padding: 8px; border: 1px solid #354751; border-radius: 2px; background: #111c25; color: #bdc7c5; font-size: 9px; text-align: left; cursor: pointer; }
     .region-select-button[aria-pressed="true"] { border-color: var(--gold); background: #342f25; color: #f0cc88; }
     .region-select-button:disabled { opacity: .55; cursor: default; }
-    .region-select-button span:last-child { color: #aeb8b7; }
+    .region-select-name { display: flex; justify-content: space-between; gap: 7px; font-weight: 650; }
+    .region-select-slots, .region-select-output { color: #aeb8b7; font-size: 8px; }
     .region-build-target, .war-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
     .region-build-target select, .war-controls select { min-width: 0; padding: 6px 7px; border: 1px solid #40505a; border-radius: 2px; background: #121e27; color: #e8e4d9; font-size: 9px; }
     .region-build-target button, .war-controls button { padding: 6px 8px; border: 1px solid #887349; border-radius: 2px; background: #302b22; color: #f0cc88; font-size: 9px; cursor: pointer; }
@@ -516,12 +548,18 @@
     @media (max-width: 560px) {
       .campaign-heading { padding: 6px 9px; }
       .campaign-heading h1 { font-size: 18px; }
+      .campaign-heading-actions { gap: 4px; }
+      .campaign-heading .update-status { display: none; }
+      .update-button, .update-link { padding: 6px; font-size: 9px; }
       .campaign-controls { gap: 5px; padding: 6px; }
       .clock-display { min-width: 0; flex: 1 1 100%; }
       .campaign-controls .back-button { margin-left: auto; }
       .campaign-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(220px, 1fr) minmax(190px, 34vh); overflow-y: auto; }
       .map-panel { min-height: 260px; }
       .intel-panel { border-top: 1px solid #35444d; border-left: 0; }
+      .campaign-screen.map-fullscreen .campaign-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+      .campaign-screen.map-fullscreen .map-panel { min-height: 0; }
+      .campaign-screen.map-fullscreen .map-tools { align-items: flex-start; }
       .economy-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .event-panel { flex-basis: 70px; }
       .event-list { grid-template-columns: 1fr; }
@@ -532,7 +570,12 @@
 <body>
   <header class="topbar">
     <div class="brand"><div class="brand-mark" aria-hidden="true"><span>✦</span></div><span>Conquer</span></div>
-    <div class="topbar-note">A world of turning points</div>
+    <div class="topbar-actions">
+      <div class="topbar-note">A world of turning points</div>
+      <span class="update-status" id="update-status-setup" aria-live="polite"></span>
+      <button class="update-button" type="button" data-check-updates>Check updates</button>
+      <a class="update-link" id="update-link-setup" href="https://github.com/iamgth/Defcon-Conquer/releases/latest" target="_blank" rel="noopener" hidden>Get update</a>
+    </div>
   </header>
 
   <main id="setup-screen">
@@ -589,7 +632,12 @@
         <h1 id="campaign-heading"></h1>
         <p class="intro">Review the world map, manage your economy, and guide your nation through time.</p>
       </div>
-      <button class="back-button" id="leave-campaign" type="button">Back to setup</button>
+      <div class="campaign-heading-actions">
+        <span class="update-status" id="update-status-campaign" aria-live="polite"></span>
+        <button class="update-button" type="button" data-check-updates>Check updates</button>
+        <a class="update-link" id="update-link-campaign" href="https://github.com/iamgth/Defcon-Conquer/releases/latest" target="_blank" rel="noopener" hidden>Get update</a>
+        <button class="back-button" id="leave-campaign" type="button">Back to setup</button>
+      </div>
     </div>
 
     <section class="panel campaign-controls" aria-label="Campaign time controls">
@@ -618,10 +666,20 @@
             <span class="legend-item"><span class="legend-swatch player"></span>Your nation</span>
             <span id="era-faction-legend" aria-label="Era map legend"></span>
           </div>
-          <div class="zoom-controls" role="group" aria-label="Map zoom controls">
-            <button id="map-zoom-out" type="button" aria-label="Zoom out">−</button>
-            <button id="map-zoom-in" type="button" aria-label="Zoom in">+</button>
-            <button id="map-zoom-reset" type="button">Reset</button>
+          <div class="map-view-controls">
+            <label class="sr-only" for="map-mode">Map view</label>
+            <select class="map-view-select" id="map-mode" aria-label="Map view">
+              <option value="normal">Normal</option>
+              <option value="alliances">Alliances / regions</option>
+              <option value="economy">Economy</option>
+              <option value="military">Military</option>
+            </select>
+            <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+              <button id="map-zoom-out" type="button" aria-label="Zoom out">−</button>
+              <button id="map-zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button id="map-zoom-reset" type="button">Reset</button>
+            </div>
+            <button class="map-expand-button" id="map-expand" type="button" aria-pressed="false">Expand map</button>
           </div>
         </div>
         <div class="world-map-scroll">
@@ -667,9 +725,11 @@
           <div class="region-selection" id="region-selection" role="group" aria-label="Build regions"></div>
           <div class="region-build-target">
             <select id="regional-building-type" aria-label="Building type">
-              <option value="civilian">Civilian factory · 900</option>
-              <option value="military">Military factory · 1,200</option>
-              <option value="infrastructure">Infrastructure · 650</option>
+              <option value="civilian">Civilian factory · 1,100</option>
+              <option value="military">Military factory · 1,450</option>
+              <option value="infrastructure">Infrastructure · 800</option>
+              <option value="agriculture">Agriculture · 850</option>
+              <option value="mining">Mining complex · 1,250</option>
             </select>
             <button id="build-in-region" type="button">Start build</button>
           </div>
@@ -687,6 +747,11 @@
             <div class="economy-stat"><span>Military industry</span><strong id="econ-military"></strong></div>
             <div class="economy-stat"><span>Stability</span><strong id="econ-stability"></strong></div>
           </div>
+          <div class="economy-resources" aria-label="Daily resource balance">
+            <div class="economy-resource"><span>Food / day</span><strong id="econ-food"></strong></div>
+            <div class="economy-resource"><span>Steel / day</span><strong id="econ-steel"></strong></div>
+            <div class="economy-resource"><span>Oil / day</span><strong id="econ-oil"></strong></div>
+          </div>
           <label class="economy-policy" for="tax-rate">
             <span>Tax policy</span>
             <select id="tax-rate">
@@ -698,7 +763,7 @@
           </label>
           <h4 class="queue-heading">Construction queue</h4>
           <ol class="economy-queue" id="economy-queue" aria-live="polite"></ol>
-          <p class="economy-note">Values are abstract gameplay estimates, not historical statistics. Construction advances one day at a time.</p>
+          <p class="economy-note">Regional economy is generated for gameplay, not historical statistics. Factory, farm, and mine projects use local building slots; infrastructure speeds construction.</p>
         </section>
         <section class="diplomacy-panel" aria-labelledby="diplomacy-heading">
           <h3 id="diplomacy-heading">Diplomacy &amp; war</h3>
@@ -827,10 +892,10 @@
       }
     };
     const regionNamesByEra = {
-      precolonial: ["Royal capital", "Trade crossroads", "Frontier lands"],
-      ww1: ["Capital district", "Industrial heartland", "Frontier"],
-      ww2: ["Capital district", "Industrial heartland", "Frontier"],
-      modern: ["Capital region", "Economic corridor", "Rural region"]
+      precolonial: ["Royal capital", "Trade crossroads", "River farmlands", "Market port", "Frontier mines"],
+      ww1: ["Capital district", "Industrial heartland", "Coastal port", "Agricultural basin", "Resource frontier"],
+      ww2: ["Capital district", "Industrial heartland", "Coastal port", "Agricultural basin", "Resource frontier"],
+      modern: ["Capital region", "Economic corridor", "Trade port", "Agricultural region", "Resource basin"]
     };
 
     const eraById = Object.fromEntries(eras.map((era) => [era.id, era]));
@@ -850,6 +915,7 @@
     let inspectedMapName = null;
     let selectedBuildRegion = 0;
     let activeWars = [];
+    let mapMode = "normal";
     let mapZoom = 1;
     let mapCenter = { x: 550, y: 260 };
     let mapDrag = null;
@@ -857,9 +923,11 @@
     const mapCountryByNationCache = new Map();
     const regionOrder = ["Americas", "Europe", "Africa", "Middle East", "Asia", "Oceania"];
     const buildingTypes = {
-      civilian: { label: "Civilian factory", cost: 900, days: 75, level: "civilianIndustry" },
-      military: { label: "Military factory", cost: 1200, days: 90, level: "militaryIndustry" },
-      infrastructure: { label: "Infrastructure", cost: 650, days: 55, level: "infrastructure" }
+      civilian: { label: "Civilian factory", cost: 1100, days: 70, level: "civilianIndustry", usesSlot: true },
+      military: { label: "Military factory", cost: 1450, days: 90, level: "militaryIndustry", usesSlot: true },
+      infrastructure: { label: "Infrastructure", cost: 800, days: 55, level: "infrastructure", usesSlot: false },
+      agriculture: { label: "Agricultural complex", cost: 850, days: 65, level: "agriculture", usesSlot: true },
+      mining: { label: "Mining complex", cost: 1250, days: 85, level: "mining", usesSlot: true }
     };
     const mapAliases = {
       "unitedstatesofamerica": ["United States"],
@@ -1018,13 +1086,29 @@
     function renderCampaignMap() {
       const scenario = mapScenarios[campaignEra.id];
       const worldMap = document.getElementById("world-map");
-      worldMap.setAttribute("class", `world-map era-${campaignEra.id}`);
+      worldMap.setAttribute("class", `world-map era-${campaignEra.id} mode-${mapMode}`);
+      document.getElementById("map-mode").value = mapMode;
       document.getElementById("map-era").textContent = `${campaignEra.date} · ${scenario.title}`;
       document.getElementById("map-count").textContent = `${visibleMapCountries().length} map areas`;
-      document.getElementById("map-note").textContent = `${scenario.note} Drag to pan · scroll or use controls to zoom.`;
+      const modeNotes = {
+        normal: "Normal view shows the era palette.",
+        alliances: campaignEra.id === "modern"
+          ? "Regional colors are geographic groupings, not modern alliance membership."
+          : "Colors show the era's listed alliance or realm groupings.",
+        economy: "Colors compare generated, abstract economy indices; they are not historical statistics.",
+        military: "Red countries are at war with you; battles and army positions are not simulated."
+      };
+      document.getElementById("map-note").textContent = `${scenario.note} ${modeNotes[mapMode]} Borders currently use present-day country outlines; historical province boundaries are not included. Drag to pan · scroll or use controls to zoom.`;
       const legend = document.getElementById("era-faction-legend");
       legend.replaceChildren();
-      scenario.legend.forEach(([label, color]) => {
+      const mapLegend = mapMode === "alliances"
+        ? scenario.legend
+        : mapMode === "economy"
+          ? [["Lowest", "#573f3e"], ["Low", "#795044"], ["Middle", "#a27649"], ["High", "#b6a45c"], ["Highest", "#8eaa6a"]]
+          : mapMode === "military"
+            ? [["At war", "#87494b"], ["Other playable states", "#53636b"]]
+            : [];
+      mapLegend.forEach(([label, color]) => {
         const item = document.createElement("span");
         item.className = "legend-item";
         const swatch = document.createElement("span");
@@ -1060,29 +1144,68 @@
     function createCampaignEconomy(nation) {
       let seed = 2166136261;
       for (const character of nation) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619) >>> 0;
-      return {
-        treasury: 2800 + seed % 2200,
-        populationIndex: 25 + (seed >>> 3) % 76,
-        taxRate: 0.12,
-        civilianIndustry: 2 + (seed >>> 9) % 7,
-        militaryIndustry: 1 + (seed >>> 15) % 5,
-        infrastructure: 1 + (seed >>> 20) % 5,
-        stability: 55 + (seed >>> 24) % 36,
-        regions: regionNamesByEra[activeEra].map((name, index) => ({
+      const regions = regionNamesByEra[activeEra].map((name, index) => {
+        const regionalSeed = Math.imul(seed ^ (index + 1) * 2654435761, 2246822519) >>> 0;
+        return {
           name,
+          populationIndex: 5 + regionalSeed % 18,
+          slots: 5 + (regionalSeed >>> 5) % 3,
+          infrastructure: 1 + (regionalSeed >>> 8) % 4,
           civilianIndustry: 0,
           militaryIndustry: 0,
-          infrastructure: index === 0 ? 1 : 0
-        })),
+          agriculture: 1 + (regionalSeed >>> 12) % 2,
+          mining: 0,
+          baseFood: 1 + (regionalSeed >>> 15) % 3,
+          baseSteel: 1 + (regionalSeed >>> 18) % 2,
+          baseOil: (regionalSeed >>> 21) % 2
+        };
+      });
+      const civilianIndustry = 2 + (seed >>> 9) % 7;
+      const militaryIndustry = 1 + (seed >>> 15) % 5;
+      for (let index = 0; index < civilianIndustry; index += 1) {
+        regions[index % regions.length].civilianIndustry += 1;
+      }
+      for (let index = 0; index < militaryIndustry; index += 1) {
+        regions[(index + 1) % regions.length].militaryIndustry += 1;
+      }
+      const populationIndex = regions.reduce((total, region) => total + region.populationIndex, 0);
+      const infrastructure = regions.reduce((total, region) => total + region.infrastructure, 0);
+      return {
+        treasury: 2800 + seed % 2200,
+        populationIndex,
+        taxRate: 0.12,
+        civilianIndustry,
+        militaryIndustry,
+        infrastructure,
+        stability: 55 + (seed >>> 24) % 36,
+        regions,
         queue: []
       };
     }
 
+    function regionalResourceBalance(state = economyState) {
+      const production = state.regions.reduce((totals, region) => ({
+        food: totals.food + region.baseFood + region.agriculture * 2 + Math.floor(region.infrastructure / 3),
+        steel: totals.steel + region.baseSteel + region.mining * 2,
+        oil: totals.oil + region.baseOil
+      }), { food: 0, steel: 0, oil: 0 });
+      return {
+        food: production.food,
+        steel: production.steel - state.civilianIndustry - state.militaryIndustry * 2,
+        oil: production.oil - state.militaryIndustry
+      };
+    }
+
     function calculateDailyBalance() {
-      const taxIncome = Math.round(economyState.populationIndex * economyState.taxRate * 3);
-      const industryIncome = economyState.civilianIndustry * 5 + economyState.infrastructure * 2;
-      const upkeep = Math.round(economyState.militaryIndustry * 3 + economyState.infrastructure * 0.75 + activeWars.length * 8);
-      return { net: taxIncome + industryIncome - upkeep };
+      const resources = regionalResourceBalance();
+      const taxIncome = Math.round(economyState.populationIndex * economyState.taxRate * 1.6);
+      const factoryIncome = economyState.civilianIndustry * 4;
+      const marketBalance = resources.food + resources.steel * 3 + resources.oil * 4;
+      const upkeep = Math.round(economyState.civilianIndustry * 2
+        + economyState.militaryIndustry * 4
+        + economyState.infrastructure * 0.5
+        + activeWars.length * 8);
+      return { net: taxIncome + factoryIncome + marketBalance - upkeep, resources, taxIncome, marketBalance, upkeep };
     }
 
     function formatCredits(amount) {
@@ -1099,6 +1222,10 @@
       document.getElementById("econ-military").textContent = economyState.militaryIndustry;
       document.getElementById("econ-stability").textContent = `${economyState.stability}%`;
       document.getElementById("tax-rate").value = String(economyState.taxRate);
+      const resources = regionalResourceBalance();
+      document.getElementById("econ-food").textContent = `+${resources.food}`;
+      document.getElementById("econ-steel").textContent = `${resources.steel >= 0 ? "+" : ""}${resources.steel}`;
+      document.getElementById("econ-oil").textContent = `${resources.oil >= 0 ? "+" : ""}${resources.oil}`;
 
       const queue = document.getElementById("economy-queue");
       queue.replaceChildren();
@@ -1144,10 +1271,20 @@
         button.disabled = !allowed;
         button.setAttribute("aria-pressed", String(index === selectedBuildRegion));
         const label = document.createElement("span");
-        label.textContent = region.name;
-        const levels = document.createElement("span");
-        levels.textContent = `C ${region.civilianIndustry} · M ${region.militaryIndustry} · I ${region.infrastructure}`;
-        button.append(label, levels);
+        label.className = "region-select-name";
+        const regionName = document.createElement("span");
+        regionName.textContent = region.name;
+        const infrastructure = document.createElement("span");
+        infrastructure.textContent = `INF ${region.infrastructure}`;
+        label.append(regionName, infrastructure);
+        const slots = document.createElement("span");
+        slots.className = "region-select-slots";
+        slots.textContent = `Slots ${regionSlotsUsed(region)} / ${region.slots} · C ${region.civilianIndustry} · M ${region.militaryIndustry}`;
+        const resources = document.createElement("span");
+        resources.className = "region-select-output";
+        const regionOutput = regionalResourceBalanceForRegion(region);
+        resources.textContent = `Pop ${region.populationIndex} · Output F ${regionOutput.food} · S ${regionOutput.steel} · O ${regionOutput.oil}`;
+        button.append(label, slots, resources);
         button.addEventListener("click", () => {
           selectedBuildRegion = index;
           renderNationalRegions();
@@ -1156,9 +1293,30 @@
       });
       const type = document.getElementById("regional-building-type").value;
       const building = buildingTypes[type];
+      const selectedRegion = economyState.regions[selectedBuildRegion];
+      const noSlots = building.usesSlot && selectedRegion
+        && regionSlotsUsed(selectedRegion) >= selectedRegion.slots;
       document.getElementById("build-in-region").disabled = !allowed
         || economyState.queue.length >= 5
-        || economyState.treasury < building.cost;
+        || economyState.treasury < building.cost
+        || noSlots;
+    }
+
+    function regionSlotsUsed(region) {
+      const built = region.civilianIndustry + region.militaryIndustry + region.agriculture + region.mining;
+      const queued = economyState.queue.reduce((total, project) => {
+        const building = buildingTypes[project.type];
+        return total + (project.regionIndex === economyState.regions.indexOf(region) && building.usesSlot ? 1 : 0);
+      }, 0);
+      return built + queued;
+    }
+
+    function regionalResourceBalanceForRegion(region) {
+      return {
+        food: region.baseFood + region.agriculture * 2 + Math.floor(region.infrastructure / 3),
+        steel: region.baseSteel + region.mining * 2,
+        oil: region.baseOil
+      };
     }
 
     function queueBuilding(type, regionIndex = selectedBuildRegion) {
@@ -1178,8 +1336,13 @@
       }
       const region = economyState.regions[regionIndex];
       if (!region) return;
+      if (building.usesSlot && regionSlotsUsed(region) >= region.slots) {
+        showToast(`${region.name} has no free building slots.`);
+        return;
+      }
       economyState.treasury -= building.cost;
-      economyState.queue.push({ type, regionIndex, daysRemaining: building.days });
+      const constructionDays = Math.max(25, Math.round(building.days * (1 - (region.infrastructure - 1) * 0.05)));
+      economyState.queue.push({ type, regionIndex, daysRemaining: constructionDays });
       appendCampaignEvent(`${building.label} project funded in ${region.name}, ${inspectedMapName}.`);
       renderCampaignEconomy();
       renderNationalRegions();
@@ -1192,10 +1355,8 @@
         project.daysRemaining -= 1;
         if (project.daysRemaining <= 0) {
           const building = buildingTypes[project.type];
-          economyState[building.level] += 1;
-          economyState.regions[project.regionIndex][project.type === "civilian"
-            ? "civilianIndustry"
-            : project.type === "military" ? "militaryIndustry" : "infrastructure"] += 1;
+          if (building.level in economyState) economyState[building.level] += 1;
+          economyState.regions[project.regionIndex][building.level] += 1;
           economyState.queue.shift();
           appendCampaignEvent(`${building.label} completed in ${economyState.regions[project.regionIndex].name}.`);
         }
@@ -1204,6 +1365,7 @@
       renderCampaignEconomy();
       renderNationalRegions();
       renderWarPanel();
+      if (mapMode === "economy") renderCampaignMap();
     }
 
     function updateMapZoom() {
@@ -1224,23 +1386,37 @@
       return faction ? `faction-${faction[0]}` : "";
     }
 
+    function economyMapTiers() {
+      const ranked = nationsByEra[campaignEra.id].map(([name]) => {
+        const economy = name === campaignNation ? economyState : createCampaignEconomy(name);
+        const score = economy.populationIndex + economy.civilianIndustry * 8 + economy.infrastructure * 4;
+        return { name, score };
+      }).sort((left, right) => left.score - right.score);
+      return new Map(ranked.map(({ name }, index) => [
+        name,
+        Math.min(5, Math.floor(index * 5 / ranked.length) + 1)
+      ]));
+    }
+
     function renderEraMapOverlay() {
       const layer = document.getElementById("map-routes");
       layer.replaceChildren();
       const namespace = "http://www.w3.org/2000/svg";
       const scenario = mapScenarios[campaignEra.id];
-      scenario.routes.forEach((route) => {
-        const path = document.createElementNS(namespace, "path");
-        path.setAttribute("class", "map-route");
-        path.setAttribute("d", route.d);
-        const label = document.createElementNS(namespace, "text");
-        label.setAttribute("class", "map-route-label");
-        label.setAttribute("x", String(route.x));
-        label.setAttribute("y", String(route.y));
-        label.textContent = route.label;
-        layer.append(path, label);
-      });
-      activeWars.forEach((war) => {
+      if (mapMode === "normal" || mapMode === "alliances") {
+        scenario.routes.forEach((route) => {
+          const path = document.createElementNS(namespace, "path");
+          path.setAttribute("class", "map-route");
+          path.setAttribute("d", route.d);
+          const label = document.createElementNS(namespace, "text");
+          label.setAttribute("class", "map-route-label");
+          label.setAttribute("x", String(route.x));
+          label.setAttribute("y", String(route.y));
+          label.textContent = route.label;
+          layer.append(path, label);
+        });
+      }
+      if (mapMode !== "economy") activeWars.forEach((war) => {
         const playerPath = [...document.querySelectorAll(".world-country")]
           .find((path) => mapNationCandidates(path.dataset.mapName).map(normalizeMapName).includes(normalizeMapName(campaignNation)));
         const targetCountry = findMapCountryForNation(war.target);
@@ -1436,6 +1612,7 @@
     function renderWorldMap() {
       const layer = document.getElementById("world-countries");
       layer.replaceChildren();
+      const economyTiers = mapMode === "economy" ? economyMapTiers() : null;
 
       for (const country of visibleMapCountries()) {
         const playableNation = findPlayableMapNation(country.name);
@@ -1443,9 +1620,10 @@
         const isPlayer = playableNation && playableNation[0] === campaignNation;
         const isInspected = (playableNation && playableNation[0] === inspectedNation) || country.name === inspectedNation;
         const classes = ["world-country"];
-        const faction = factionForMapCountry(country, playableNation);
+        const faction = mapMode === "alliances" ? factionForMapCountry(country, playableNation) : "";
         if (playableNation) classes.push("is-playable");
         if (faction) classes.push(faction);
+        if (economyTiers && playableNation) classes.push(`mode-economy-tier-${economyTiers.get(playableNation[0])}`);
         if (isPlayer) classes.push("is-player");
         if (isInspected) classes.push("is-inspected");
         if (!isPlayer && activeWars.some((war) => mapNationCandidates(country.name)
@@ -1525,6 +1703,7 @@
       campaignNation = activeNation;
       economyState = createCampaignEconomy(campaignNation);
       activeWars = [];
+      mapMode = "normal";
       selectedBuildRegion = 0;
       inspectedNation = activeNation;
       inspectedRegion = nationsByEra[activeEra].find(([name]) => name === activeNation)[1];
@@ -1555,6 +1734,61 @@
       window.scrollTo(0, 0);
     }
 
+    async function checkForUpdates(event) {
+      const buttons = [...document.querySelectorAll("[data-check-updates]")];
+      const statuses = [
+        document.getElementById("update-status-setup"),
+        document.getElementById("update-status-campaign")
+      ];
+      const links = [
+        document.getElementById("update-link-setup"),
+        document.getElementById("update-link-campaign")
+      ];
+      buttons.forEach((button) => {
+        button.disabled = true;
+        button.textContent = "Checking…";
+      });
+      statuses.forEach((status) => { status.textContent = "Checking GitHub…"; });
+      links.forEach((link) => { link.hidden = true; });
+
+      try {
+        if (!window.conquerDesktop?.checkForUpdates) {
+          statuses.forEach((status) => { status.textContent = "Use the Windows app to check versions."; });
+          links.forEach((link) => {
+            link.href = "https://github.com/iamgth/Defcon-Conquer/releases/latest";
+            link.textContent = "Open releases";
+            link.hidden = false;
+          });
+          return;
+        }
+
+        const result = await window.conquerDesktop.checkForUpdates();
+        if (result.updateAvailable) {
+          const label = `Version ${result.latestVersion} is available`;
+          statuses.forEach((status) => { status.textContent = label; });
+          links.forEach((link) => {
+            link.href = result.installerUrl || result.releaseUrl;
+            link.textContent = `Download ${result.latestVersion}`;
+            link.hidden = false;
+          });
+        } else {
+          statuses.forEach((status) => { status.textContent = `Up to date · ${result.currentVersion}`; });
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown update error.";
+        statuses.forEach((status) => { status.textContent = "Update check failed."; });
+        showToast(`Could not check for updates: ${message}`);
+      } finally {
+        buttons.forEach((button) => {
+          button.disabled = false;
+          button.textContent = "Check updates";
+        });
+      }
+    }
+
+    document.querySelectorAll("[data-check-updates]").forEach((button) => {
+      button.addEventListener("click", checkForUpdates);
+    });
     search.addEventListener("input", renderCountries);
     regionFilter.addEventListener("change", renderCountries);
     document.getElementById("launch-button").addEventListener("click", () => {
@@ -1574,6 +1808,15 @@
     document.getElementById("regional-building-type").addEventListener("change", renderNationalRegions);
     document.getElementById("war-target").addEventListener("change", renderWarPanel);
     document.getElementById("declare-war").addEventListener("click", declareWar);
+    document.getElementById("map-mode").addEventListener("change", (event) => {
+      mapMode = event.currentTarget.value;
+      renderCampaignMap();
+    });
+    document.getElementById("map-expand").addEventListener("click", (event) => {
+      const expanded = document.getElementById("campaign-screen").classList.toggle("map-fullscreen");
+      event.currentTarget.setAttribute("aria-pressed", String(expanded));
+      event.currentTarget.textContent = expanded ? "Exit map" : "Expand map";
+    });
     document.getElementById("tax-rate").addEventListener("change", (event) => {
       if (!economyState) return;
       const newTaxRate = Number(event.currentTarget.value);
@@ -1601,7 +1844,7 @@
       });
     });
     document.getElementById("map-zoom-in").addEventListener("click", () => {
-      mapZoom = Math.min(4, mapZoom * 1.5);
+      mapZoom = Math.min(8, mapZoom * 1.5);
       updateMapZoom();
     });
     document.getElementById("map-zoom-out").addEventListener("click", () => {
@@ -1652,7 +1895,7 @@
     });
     worldMap.addEventListener("wheel", (event) => {
       event.preventDefault();
-      const nextZoom = Math.max(1, Math.min(4, mapZoom * (event.deltaY < 0 ? 1.2 : 1 / 1.2)));
+      const nextZoom = Math.max(1, Math.min(8, mapZoom * (event.deltaY < 0 ? 1.2 : 1 / 1.2)));
       const bounds = worldMap.getBoundingClientRect();
       const fractionX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
       const fractionY = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));

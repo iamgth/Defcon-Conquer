@@ -1,6 +1,52 @@
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
-const { app, BrowserWindow, Menu, shell } = require("electron");
+const { app, BrowserWindow, ipcMain, Menu, shell } = require("electron");
+
+const releaseApiUrl = "https://api.github.com/repos/iamgth/Defcon-Conquer/releases/latest";
+
+function compareVersions(left, right) {
+  const leftParts = left.split(".").map(Number);
+  const rightParts = right.split(".").map(Number);
+  for (let index = 0; index < 3; index += 1) {
+    if (leftParts[index] !== rightParts[index]) {
+      return leftParts[index] > rightParts[index] ? 1 : -1;
+    }
+  }
+  return 0;
+}
+
+ipcMain.handle("updates:check", async () => {
+  const response = await fetch(releaseApiUrl, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "Conquer-Windows-App"
+    },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub returned HTTP ${response.status} while checking for updates.`);
+  }
+
+  const release = await response.json();
+  const versionMatch = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name || "");
+  const releaseUrl = release.html_url;
+  if (!versionMatch || !/^https:\/\/github\.com\/iamgth\/Defcon-Conquer\/releases\/tag\/v?\d+\.\d+\.\d+$/.test(releaseUrl || "")) {
+    throw new Error("The latest release information is invalid.");
+  }
+
+  const latestVersion = versionMatch[1];
+  const currentVersion = app.getVersion();
+  const installer = (release.assets || []).find((asset) => /^Conquer-Setup-.+\.exe$/.test(asset.name || ""));
+  return {
+    currentVersion,
+    latestVersion,
+    updateAvailable: compareVersions(latestVersion, currentVersion) > 0,
+    releaseUrl,
+    installerUrl: installer && /^https:\/\/github\.com\/iamgth\/Defcon-Conquer\/releases\/download\//.test(installer.browser_download_url || "")
+      ? installer.browser_download_url
+      : null
+  };
+});
 
 function openExternalLink(url) {
   if (url.startsWith("https://")) {
@@ -21,7 +67,8 @@ function createWindow() {
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
+      sandbox: true,
+      preload: path.join(__dirname, "preload.cjs")
     }
   });
 
